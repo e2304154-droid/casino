@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROYAL CASINO</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a1144 0%, #12081f 55%, #07030d 100%);
+      color: #fff; min-height: 100vh; margin: 0; overflow-x: hidden; user-select: none;
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #fff5b8 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .machine-frame {
+      background: linear-gradient(180deg, #2d164a 0%, #160a26 100%);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.75);
+    }
+    .reel-window {
+      height: 104px; overflow: hidden; position: relative;
+      background: linear-gradient(180deg, #0b0514 0%, #1d1033 25%, #24143f 50%, #1d1033 75%, #0b0514 100%);
+      border: 2px solid rgba(251, 191, 36, 0.35); border-radius: 16px;
+      box-shadow: inset 0 12px 18px rgba(0,0,0,0.85), inset 0 -12px 18px rgba(0,0,0,0.85);
+    }
+    .reel-strip { display: flex; flex-direction: column; will-change: transform; }
+    .reel-cell {
+      height: 104px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.25rem; line-height: 1; flex-shrink: 0; text-shadow: 0 4px 12px rgba(0,0,0,0.65);
+    }
+    .payline {
+      position: absolute; left: 6px; right: 6px; top: 50%; height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, transparent, rgba(251,191,36,0.7), transparent);
+      pointer-events: none; z-index: 10;
+    }
+    .spin-btn {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      box-shadow: 0 6px 0 #78350f, 0 10px 28px rgba(245, 158, 11, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .spin-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
+    .spin-btn:disabled { filter: grayscale(0.35) brightness(0.75); }
+    .win-glow { animation: pulseGlow 0.55s ease-in-out 3; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 35px rgba(245, 158, 11, 0.2), inset 0 0 24px rgba(0,0,0,0.75); }
+      50% { box-shadow: 0 0 55px rgba(250, 204, 21, 0.85), inset 0 0 24px rgba(250, 204, 21, 0.25); }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+  <div class="w-full max-w-md flex flex-col gap-3.5">
+    <header class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-2xl px-3.5 py-2.5">
+      <div class="flex flex-col">
+        <span class="text-xs font-bold tracking-widest uppercase text-amber-300/80" id="rankBadge">🥉 Новичок</span>
+        <h1 class="text-lg font-black tracking-tight gold-text leading-tight">ROYAL CASINO</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="balanceBtn" type="button" class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3 py-1.5 active:scale-95 transition">
+          <span class="text-base">🪙</span>
+          <span id="balanceDisplay" class="font-extrabold text-base text-amber-200 tabular-nums">1 000</span>
+        </button>
+        <button id="soundBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-lg active:scale-95 transition">🔊</button>
+      </div>
+    </header>
+    <main id="machineCard" class="machine-frame rounded-3xl p-4 flex flex-col gap-3.5">
+      <div id="statusBanner" class="min-h-[44px] rounded-xl bg-black/45 border border-amber-400/20 px-3 py-2 flex items-center justify-center text-center">
+        <span id="statusText" class="text-sm font-bold text-amber-100/90">Жми «КРУТИТЬ» — испытай удачу! 🍀</span>
+      </div>
+      <div class="relative grid grid-cols-3 gap-2.5 px-1">
+        <div class="payline"></div>
+        <div class="reel-window"><div id="reel0" class="reel-strip"></div></div>
+        <div class="reel-window"><div id="reel1" class="reel-strip"></div></div>
+        <div class="reel-window"><div id="reel2" class="reel-strip"></div></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">
+        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Ставка</div><div id="betStat" class="font-extrabold text-amber-300 tabular-nums">100 🪙</div></div>
+        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Серия 🔥</div><div id="streakStat" class="font-extrabold text-orange-300 tabular-nums">0</div></div>
+        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Рекорд 🏆</div><div id="maxWinStat" class="font-extrabold text-emerald-300 tabular-nums">0</div></div>
+      </div>
+      <div class="grid grid-cols-6 gap-1.5" id="betChips">
+        <button type="button" data-bet="50" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">50</button>
+        <button type="button" data-bet="100" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-amber-500/30 border border-amber-400 text-amber-200 transition">100</button>
+        <button type="button" data-bet="250" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">250</button>
+        <button type="button" data-bet="500" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">500</button>
+        <button type="button" data-bet="1000" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">1K</button>
+        <button type="button" data-bet="all" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 border border-rose-400/40 text-rose-200 transition">ALL</button>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button id="spinBtn" type="button" class="spin-btn flex-1 py-3.5 rounded-2xl text-slate-950 font-black text-lg tracking-wide uppercase">🎰 КРУТИТЬ</button>
+        <button id="autoBtn" type="button" class="px-4 py-3.5 rounded-2xl font-extrabold text-sm bg-white/10 border border-white/15 text-white active:scale-95 transition">⚡ АВТО</button>
+      </div>
+    </main>
+    <footer class="grid grid-cols-2 gap-2.5">
+      <button id="bonusBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold text-sm active:scale-95 transition">🎁 Бонус +500 🪙</button>
+      <button id="paytableBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-white/10 border border-white/10 text-white/90 font-bold text-sm active:scale-95 transition">📜 Таблица выплат</button>
+    </footer>
+  </div>
+  <div id="paytableModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="w-full max-w-sm bg-[#1c0e30] border border-amber-400/40 rounded-3xl p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="text-lg font-black gold-text">📜 Таблица выплат</h2><button id="closePaytable" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold">✕</button></div>
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>7️⃣ 7️⃣ 7️⃣ — Мега Джекпот</span><span class="font-black text-amber-300">x25</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>💎 💎 💎 — Алмазный куш</span><span class="font-black text-cyan-300">x15</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🔔 🔔 🔔 — Золотой звон</span><span class="font-black text-amber-200">x10</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍀 🍀 🍀 — Удача</span><span class="font-black text-emerald-300">x7</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍋🍋🍋 или 🍒🍒🍒</span><span class="font-black text-yellow-200">x5</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>Две одинаковых рядом</span><span class="font-black text-white">x1.5</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-sm bg-[#1c0e30] border border-amber-400/60 rounded-3xl p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="text-lg font-black gold-text">👑 Панель создателя</h2><button id="closeAdmin" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold">✕</button></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-add="1000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+1 000 🪙</button>
+        <button type="button" data-add="10000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+10 000 🪙</button>
+        <button type="button" data-add="100000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+100 000 🪙</button>
+        <button type="button" data-add="1000000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+1 000 000 🪙</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    try { if (window.Telegram && window.Telegram.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } } catch (e) {}
+    const SYMBOLS = ['7️⃣', '💎', '🔔', '🍀', '🍋', '🍒'];
+    const WEIGHTS = [6, 10, 14, 18, 24, 28];
+    const CELL_H = 104;
+    const state = { balance: 1000, bet: 100, streak: 0, maxWin: 0, sound: true, spinning: false, auto: false, currentReels: [0, 1, 2], lastBonus: 0 };
+    try {
+      const saved = JSON.parse(localStorage.getItem('royal_casino_v1') || 'null');
+      if (saved && typeof saved.balance === 'number') { state.balance = saved.balance; state.bet = saved.bet || 100; state.maxWin = saved.maxWin || 0; state.lastBonus = saved.lastBonus || 0; }
+    } catch (e) {}
+    function saveState() { try { localStorage.setItem('royal_casino_v1', JSON.stringify({ balance: state.balance, bet: state.bet, maxWin: state.maxWin, lastBonus: state.lastBonus })); } catch (e) {} }
+    function fmt(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function getRank(b) { return b >= 300000 ? '👑 Король казино' : b >= 75000 ? '💎 Олигарх' : b >= 15000 ? '🥇 Мажор' : b >= 2500 ? '🥈 Игрок' : '🥉 Новичок'; }
+    let audioCtx = null;
+    function getAudio() {
+      if (!state.sound) return null;
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(f, d, t = 'sine', v = 0.08, dl = 0) {
+      const ctx = getAudio(); if (!ctx) return;
+      const now = ctx.currentTime + dl, osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = t; osc.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, now + d);
+      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + d);
+    }
+    function playSpinSound() { for (let i = 0; i < 6; i++) playTone(220 + i * 35, 0.05, 'triangle', 0.05, i * 0.045); }
+    function playStopSound(i) { playTone(180 + i * 55, 0.08, 'square', 0.05); }
+    function playWinSound(big) { (big ? [523, 659, 784, 1046, 1318] : [440, 554, 659]).forEach((n, i) => playTone(n, 0.18, 'triangle', 0.1, i * 0.09)); }
+    function playLoseSound() { playTone(190, 0.12, 'sawtooth', 0.04, 0); playTone(145, 0.18, 'sawtooth', 0.04, 0.1); }
+    function pickSymbolIndex() {
+      let r = Math.random() * WEIGHTS.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < WEIGHTS.length; i++) { r -= WEIGHTS[i]; if (r <= 0) return i; }
+      return SYMBOLS.length - 1;
+    }
+    const reelEls = [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')];
+    function initReels() {
+      reelEls.forEach((el, idx) => { el.innerHTML = `<div class="reel-cell">${SYMBOLS[state.currentReels[idx]]}</div>`; el.style.transition = 'none'; el.style.transform = 'translateY(0px)'; });
+    }
+    function updateUI() {
+      document.getElementById('balanceDisplay').textContent = fmt(state.balance);
+      document.getElementById('rankBadge').textContent = getRank(state.balance);
+      document.getElementById('betStat').textContent = `${fmt(state.bet)} 🪙`;
+      document.getElementById('streakStat').textContent = String(state.streak);
+      document.getElementById('maxWinStat').textContent = fmt(state.maxWin);
+      document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+      document.querySelectorAll('.bet-chip').forEach((btn) => {
+        const val = btn.dataset.bet;
+        const active = (val === 'all' && state.bet === state.balance && state.balance > 0) || (val !== 'all' && Number(val) === state.bet);
+        btn.classList.toggle('bg-amber-500/30', active); btn.classList.toggle('border-amber-400', active); btn.classList.toggle('text-amber-200', active);
+      });
+      const autoBtn = document.getElementById('autoBtn');
+      autoBtn.textContent = state.auto ? '⏹ СТОП' : '⚡ АВТО';
+    }
+    function setStatus(txt, cls = 'text-amber-100/90') { const el = document.getElementById('statusText'); el.className = `text-sm font-bold ${cls}`; el.textContent = txt; }
+    let autoTimer = null;
+    function spin() {
+      if (state.spinning) return;
+      if (state.bet > state.balance && state.balance > 0) state.bet = state.balance;
+      if (state.balance < state.bet || state.bet <= 0) { state.auto = false; setStatus('Недостаточно монет! Жми «🎁 Бонус +500 🪙»', 'text-rose-300'); playLoseSound(); updateUI(); return; }
+      state.spinning = true; const bet = state.bet; state.balance -= bet; saveState(); updateUI();
+      document.getElementById('spinBtn').disabled = true; document.getElementById('machineCard').classList.remove('win-glow');
+      setStatus('Барабаны крутятся...', 'text-amber-200'); playSpinSound();
+      const results = [pickSymbolIndex(), pickSymbolIndex(), pickSymbolIndex()];
+      reelEls.forEach((el, idx) => {
+        const steps = 14 + idx * 5, cells = [SYMBOLS[state.currentReels[idx]]];
+        for (let i = 0; i < steps - 1; i++) cells.push(SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+        cells.push(SYMBOLS[results[idx]]);
+        el.style.transition = 'none'; el.style.transform = 'translateY(0px)';
+        el.innerHTML = cells.map((s) => `<div class="reel-cell">${s}</div>`).join('');
+        void el.offsetHeight;
+        const dur = 0.9 + idx * 0.35;
+        el.style.transition = `transform ${dur}s cubic-bezier(0.12, 0.85, 0.18, 1)`;
+        el.style.transform = `translateY(-${steps * CELL_H}px)`;
+        setTimeout(() => playStopSound(idx), dur * 1000);
+      });
+      setTimeout(() => {
+        state.currentReels = results; initReels();
+        const [a, b, c] = results; let mult = 0, label = '', big = false;
+        if (a === b && b === c) {
+          big = true; const m = [25, 15, 10, 7, 5, 5], nm = ['🔥 МЕГА ДЖЕКПОТ 7️⃣7️⃣7️⃣!', '💎 АЛМАЗНЫЙ КУШ!', '🔔 ЗОЛОТОЙ ЗВОН!', '🍀 ТРИ КЛЕВЕРА!', '🍋 ТРИ ЛИМОНА!', '🍒 ТРИ ВИШНИ!'];
+          mult = m[a]; label = `${nm[a]} (x${mult})`;
+        } else if (a === b || b === c) { mult = 1.5; label = '✨ Пара рядом! (x1.5)'; }
+        const win = Math.floor(bet * mult);
+        if (win > 0) {
+          state.balance += win; state.streak += 1; if (win > state.maxWin) state.maxWin = win;
+          setStatus(`${label}  +${fmt(win)} 🪙`, big ? 'text-amber-300' : 'text-emerald-300'); playWinSound(big);
+          if (big) { document.getElementById('machineCard').classList.add('win-glow'); try { if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } }); } catch (e) {} }
+        } else { state.streak = 0; setStatus(`Мимо... -${fmt(bet)} 🪙`, 'text-white/60'); playLoseSound(); }
+        state.spinning = false; document.getElementById('spinBtn').disabled = false; saveState(); updateUI();
+        if (state.auto) { clearTimeout(autoTimer); autoTimer = setTimeout(() => { if (state.auto) spin(); }, 550); }
+      }, 1700);
+    }
+    document.getElementById('spinBtn').addEventListener('click', spin);
+    document.getElementById('autoBtn').addEventListener('click', () => { state.auto = !state.auto; updateUI(); if (state.auto && !state.spinning) spin(); if (!state.auto) clearTimeout(autoTimer); });
+    document.getElementById('soundBtn').addEventListener('click', () => { state.sound = !state.sound; updateUI(); });
+    document.getElementById('betChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.bet-chip'); if (!btn || state.spinning) return;
+      const val = btn.dataset.bet; state.bet = val === 'all' ? (state.balance > 0 ? state.balance : state.bet) : Number(val);
+      playTone(480, 0.05, 'sine', 0.05); saveState(); updateUI();
+    });
+    document.getElementById('bonusBtn').addEventListener('click', () => {
+      const now = Date.now();
+      if (state.balance >= 100 && now - state.lastBonus < 60000) { setStatus(`Бонус через ${Math.ceil((60000 - (now - state.lastBonus)) / 1000)} сек.`, 'text-amber-200'); return; }
+      state.balance += 500; state.lastBonus = now; playWinSound(false); setStatus('🎁 Бонус получен: +500 🪙!', 'text-emerald-300'); saveState(); updateUI();
+    });
+    const pm = document.getElementById('paytableModal');
+    document.getElementById('paytableBtn').addEventListener('click', () => { pm.classList.remove('hidden'); pm.classList.add('flex'); });
+    document.getElementById('closePaytable').addEventListener('click', () => { pm.classList.add('hidden'); pm.classList.remove('flex'); });
+    let tapCount = 0, tapTimer = null; const am = document.getElementById('adminModal');
+    document.getElementById('balanceBtn').addEventListener('click', () => {
+      tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      if (tapCount >= 5) { tapCount = 0; am.classList.remove('hidden'); am.classList.add('flex'); playWinSound(false); }
+    });
+    document.getElementById('closeAdmin').addEventListener('click', () => { am.classList.add('hidden'); am.classList.remove('flex'); });
+    document.querySelectorAll('.admin-add').forEach((btn) => {
+      btn.addEventListener('click', () => { const add = Number(btn.dataset.add); state.balance += add; saveState(); updateUI(); playWinSound(false); setStatus(`👑 Пополнено: +${fmt(add)} 🪙`, 'text-amber-300'); });
+    });
+    initReels(); updateUI();
+  </script>
+</body>
+</html>
