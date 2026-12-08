@@ -3,249 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ROYAL CASINO</title>
+  <title>EgorCaZiNoVich</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #2a1144 0%, #12081f 55%, #07030d 100%);
-      color: #fff; min-height: 100vh; margin: 0; overflow-x: hidden; user-select: none;
-    }
-    .gold-text {
-      background: linear-gradient(180deg, #fff5b8 0%, #fbbf24 50%, #d97706 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .machine-frame {
-      background: linear-gradient(180deg, #2d164a 0%, #160a26 100%);
-      border: 2px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 0 35px rgba(245, 158, 11, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.75);
-    }
-    .reel-window {
-      height: 104px; overflow: hidden; position: relative;
-      background: linear-gradient(180deg, #0b0514 0%, #1d1033 25%, #24143f 50%, #1d1033 75%, #0b0514 100%);
-      border: 2px solid rgba(251, 191, 36, 0.35); border-radius: 16px;
-      box-shadow: inset 0 12px 18px rgba(0,0,0,0.85), inset 0 -12px 18px rgba(0,0,0,0.85);
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(ellipse at 50% -10%, #311454 0%, #120720 52%, #06020b 100%); color: #f8fafc; min-height: 100vh; margin: 0; padding-bottom: 88px; overflow-x: hidden; user-select: none; }
+    .gold-text { background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 55%, #d97706 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass-card { background: linear-gradient(180deg, rgba(39,20,68,0.92) 0%, rgba(16,8,30,0.97) 100%); border: 1.5px solid rgba(251,191,36,0.28); box-shadow: 0 20px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.09); transition: border-color 0.3s, box-shadow 0.3s; }
+    .fire-mode { border-color: rgba(251,146,60,0.85) !important; box-shadow: 0 20px 48px rgba(0,0,0,0.6), 0 0 36px rgba(249,115,22,0.35) !important; }
+    .reel-window { height: 112px; overflow: hidden; position: relative; background: linear-gradient(180deg, #07020e 0%, #1a0e31 20%, #261447 50%, #1a0e31 80%, #07020e 100%); border: 1.5px solid rgba(251,191,36,0.22); border-radius: 18px; box-shadow: inset 0 18px 24px rgba(0,0,0,0.88), inset 0 -18px 24px rgba(0,0,0,0.88); transition: border-color 0.25s, box-shadow 0.25s; }
+    .reel-window.reel-win { border-color: #fde047; box-shadow: 0 0 22px rgba(250,204,21,0.55), inset 0 14px 18px rgba(0,0,0,0.75), inset 0 -14px 18px rgba(0,0,0,0.75); }
     .reel-strip { display: flex; flex-direction: column; will-change: transform; }
-    .reel-cell {
-      height: 104px; display: flex; align-items: center; justify-content: center;
-      font-size: 3.25rem; line-height: 1; flex-shrink: 0; text-shadow: 0 4px 12px rgba(0,0,0,0.65);
-    }
-    .payline {
-      position: absolute; left: 6px; right: 6px; top: 50%; height: 2px;
-      transform: translateY(-50%);
-      background: linear-gradient(90deg, transparent, rgba(251,191,36,0.7), transparent);
-      pointer-events: none; z-index: 10;
-    }
-    .spin-btn {
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
-      box-shadow: 0 6px 0 #78350f, 0 10px 28px rgba(245, 158, 11, 0.45);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .spin-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #78350f; }
-    .spin-btn:disabled { filter: grayscale(0.35) brightness(0.75); }
-    .win-glow { animation: pulseGlow 0.55s ease-in-out 3; }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 35px rgba(245, 158, 11, 0.2), inset 0 0 24px rgba(0,0,0,0.75); }
-      50% { box-shadow: 0 0 55px rgba(250, 204, 21, 0.85), inset 0 0 24px rgba(250, 204, 21, 0.25); }
-    }
+    .reel-cell { height: 112px; display: flex; align-items: center; justify-content: center; font-size: 3.1rem; line-height: 1; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
+    .payline { position: absolute; left: 8px; right: 8px; top: 50%; height: 1.5px; transform: translateY(-50%); background: linear-gradient(90deg, transparent, rgba(251,191,36,0.55), transparent); pointer-events: none; z-index: 10; }
+    .spin-btn { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 58%, #d97706 100%); box-shadow: 0 4px 0 #92400e, 0 12px 28px rgba(245,158,11,0.36); transition: transform 0.08s, box-shadow 0.08s; }
+    .spin-btn.free-spin-mode { background: linear-gradient(180deg, #6ee7b7 0%, #10b981 58%, #047857 100%); box-shadow: 0 4px 0 #065f46, 0 12px 28px rgba(16,185,129,0.42); }
+    .spin-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #92400e; }
+    .spin-btn:disabled { filter: grayscale(0.35) brightness(0.72); }
+    .win-glow { animation: pulseGlow 0.65s ease-in-out 3; }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 20px 48px rgba(0,0,0,0.6), 0 0 24px rgba(245,158,11,0.12); } 50% { box-shadow: 0 20px 48px rgba(0,0,0,0.6), 0 0 58px rgba(250,204,21,0.72); } }
+    .coin-3d { width: 90px; height: 90px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #fef9c3, #f59e0b 65%, #92400e); border: 3px solid #fde047; box-shadow: 0 10px 25px rgba(245,158,11,0.35), inset 0 0 14px rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: transform 1.1s cubic-bezier(0.2,0.85,0.25,1); }
+    .nav-active { color: #fde047; background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.35); }
+    .subtab-active { background: linear-gradient(180deg, rgba(251,191,36,0.28), rgba(217,119,6,0.2)); border-color: rgba(251,191,36,0.7); color: #fef08a; }
+    #toastBox { transition: opacity 0.25s, transform 0.25s; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center p-3 sm:p-5">
-  <div class="w-full max-w-md flex flex-col gap-3.5">
-    <header class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-2xl px-3.5 py-2.5">
-      <div class="flex flex-col">
-        <span class="text-xs font-bold tracking-widest uppercase text-amber-300/80" id="rankBadge">🥉 Новичок</span>
-        <h1 class="text-lg font-black tracking-tight gold-text leading-tight">ROYAL CASINO</h1>
+<body class="flex flex-col items-center p-3.5">
+  <div id="toastBox" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 bg-[#1d0f33]/95 border border-amber-400/65 text-amber-100 text-xs font-extrabold px-4 py-2 rounded-full shadow-2xl whitespace-nowrap">+500 🪙</div>
+  <div class="w-full max-w-sm flex flex-col gap-3">
+    <header class="flex flex-col gap-2 bg-white/[0.04] border border-white/10 rounded-2xl px-3.5 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-400/30" id="lvlBadge">LVL 1</span>
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-amber-300/80" id="rankBadge">🥉 Новичок</span>
+          </div>
+          <h1 class="text-base font-black tracking-wide gold-text leading-none">EgorCaZiNoVich</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="balanceBtn" type="button" class="flex items-center gap-1.5 bg-amber-400/10 border border-amber-400/35 rounded-xl px-3 py-1.5 active:scale-95 transition"><span class="text-sm">🪙</span><span id="balanceDisplay" class="font-extrabold text-sm text-amber-200 tabular-nums">1 000</span></button>
+          <button id="soundBtn" type="button" class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-base active:scale-95 transition">🔊</button>
+        </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="balanceBtn" type="button" class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3 py-1.5 active:scale-95 transition">
-          <span class="text-base">🪙</span>
-          <span id="balanceDisplay" class="font-extrabold text-base text-amber-200 tabular-nums">1 000</span>
-        </button>
-        <button id="soundBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-lg active:scale-95 transition">🔊</button>
+        <div class="flex-1 h-1.5 rounded-full bg-black/50 overflow-hidden"><div id="xpBar" class="h-full w-0 rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 transition-all duration-300"></div></div>
+        <span id="xpText" class="text-[10px] font-bold text-white/55 tabular-nums">0 / 100 XP</span>
       </div>
     </header>
-    <main id="machineCard" class="machine-frame rounded-3xl p-4 flex flex-col gap-3.5">
-      <div id="statusBanner" class="min-h-[44px] rounded-xl bg-black/45 border border-amber-400/20 px-3 py-2 flex items-center justify-center text-center">
-        <span id="statusText" class="text-sm font-bold text-amber-100/90">Жми «КРУТИТЬ» — испытай удачу! 🍀</span>
+    <section id="tabSlots" class="tab-panel flex flex-col gap-3">
+      <main id="machineCard" class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-amber-200/80">🔥 Супер-спин (сундук!)</span>
+            <div class="flex items-center gap-2"><span id="comboPill" class="hidden px-2 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/50 text-[10px] font-black text-orange-200">🔥 x1.2</span><span class="text-amber-300 tabular-nums" id="feverCount">0 / 10</span></div>
+          </div>
+          <div class="h-2 rounded-full bg-black/50 border border-white/10 overflow-hidden"><div id="feverBar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-orange-400 transition-all duration-300"></div></div>
+        </div>
+        <div id="statusBanner" class="min-h-[40px] rounded-2xl bg-black/40 border border-white/[0.07] px-3 py-2 flex items-center justify-center text-center"><span id="statusText" class="text-[13px] font-semibold text-amber-100/90">Жми «КРУТИТЬ» — собирай комбо и сундуки! 🎁</span></div>
+        <div class="relative grid grid-cols-3 gap-2.5">
+          <div class="payline"></div>
+          <div id="reelWin0" class="reel-window"><div id="reel0" class="reel-strip"></div></div>
+          <div id="reelWin1" class="reel-window"><div id="reel1" class="reel-strip"></div></div>
+          <div id="reelWin2" class="reel-window"><div id="reel2" class="reel-strip"></div></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white/[0.03] rounded-xl py-1.5 px-2 border border-white/[0.06]"><div class="text-[10px] text-white/45">Ставка</div><div id="betStat" class="text-xs font-extrabold text-amber-300 tabular-nums mt-0.5">100 🪙</div></div>
+          <div class="bg-white/[0.03] rounded-xl py-1.5 px-2 border border-white/[0.06]"><div class="text-[10px] text-white/45">Серия 🔥</div><div id="streakStat" class="text-xs font-extrabold text-orange-300 tabular-nums mt-0.5">0</div></div>
+          <div class="bg-white/[0.03] rounded-xl py-1.5 px-2 border border-white/[0.06]"><div class="text-[10px] text-white/45">Фриспины 🎟️</div><div id="freeSpinsStat" class="text-xs font-extrabold text-emerald-300 tabular-nums mt-0.5">0</div></div>
+        </div>
+        <div class="grid grid-cols-7 gap-1" id="betChips">
+          <button type="button" data-bet="half" class="bet-chip py-2 rounded-xl text-[11px] font-extrabold bg-white/[0.08] border border-white/15 text-amber-200">½</button>
+          <button type="button" data-bet="50" class="bet-chip py-2 rounded-xl text-[11px] font-bold bg-white/[0.05] border border-white/10 text-white/80">50</button>
+          <button type="button" data-bet="100" class="bet-chip py-2 rounded-xl text-[11px] font-bold bg-amber-500/25 border border-amber-400/80 text-amber-200">100</button>
+          <button type="button" data-bet="500" class="bet-chip py-2 rounded-xl text-[11px] font-bold bg-white/[0.05] border border-white/10 text-white/80">500</button>
+          <button type="button" data-bet="1000" class="bet-chip py-2 rounded-xl text-[11px] font-bold bg-white/[0.05] border border-white/10 text-white/80">1K</button>
+          <button type="button" data-bet="x2" class="bet-chip py-2 rounded-xl text-[11px] font-extrabold bg-white/[0.08] border border-white/15 text-amber-200">x2</button>
+          <button type="button" data-bet="all" class="bet-chip py-2 rounded-xl text-[11px] font-extrabold bg-rose-500/25 border border-rose-400/45 text-rose-200">ALL</button>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="spinBtn" type="button" class="spin-btn flex-1 py-3.5 rounded-2xl text-slate-950 font-black text-base tracking-wide uppercase">🎰 КРУТИТЬ</button>
+          <button id="autoBtn" type="button" class="px-4 py-3.5 rounded-2xl font-bold text-xs bg-white/[0.07] border border-white/10 text-white/90">⚡ АВТО</button>
+        </div>
+      </main>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="bonusBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-bold text-xs">🎁 Бонус +500 🪙</button>
+        <button id="paytableBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-white/[0.05] border border-white/10 text-white/85 font-semibold text-xs">📜 Выплаты</button>
       </div>
-      <div class="relative grid grid-cols-3 gap-2.5 px-1">
-        <div class="payline"></div>
-        <div class="reel-window"><div id="reel0" class="reel-strip"></div></div>
-        <div class="reel-window"><div id="reel1" class="reel-strip"></div></div>
-        <div class="reel-window"><div id="reel2" class="reel-strip"></div></div>
+    </section>
+    <section id="tabGames" class="tab-panel hidden flex-col gap-3">
+      <div class="grid grid-cols-5 gap-1 bg-white/[0.04] p-1 rounded-2xl border border-white/10">
+        <button type="button" data-subgame="subPlinko" class="subgame-btn subtab-active py-1.5 rounded-xl border border-transparent text-[10px] font-extrabold flex flex-col items-center leading-tight"><span class="text-sm mb-0.5">⚪</span>Шарики</button>
+        <button type="button" data-subgame="subCrash" class="subgame-btn py-1.5 rounded-xl border border-transparent text-white/65 text-[10px] font-extrabold flex flex-col items-center leading-tight"><span class="text-sm mb-0.5">🚀</span>Ракета</button>
+        <button type="button" data-subgame="subMines" class="subgame-btn py-1.5 rounded-xl border border-transparent text-white/65 text-[10px] font-extrabold flex flex-col items-center leading-tight"><span class="text-sm mb-0.5">💣</span>Мины</button>
+        <button type="button" data-subgame="subWheel" class="subgame-btn py-1.5 rounded-xl border border-transparent text-white/65 text-[10px] font-extrabold flex flex-col items-center leading-tight"><span class="text-sm mb-0.5">🎡</span>Колесо</button>
+        <button type="button" data-subgame="subCoin" class="subgame-btn py-1.5 rounded-xl border border-transparent text-white/65 text-[10px] font-extrabold flex flex-col items-center leading-tight"><span class="text-sm mb-0.5">🪙</span>Монета</button>
       </div>
-      <div class="grid grid-cols-3 gap-2 text-center text-xs">
-        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Ставка</div><div id="betStat" class="font-extrabold text-amber-300 tabular-nums">100 🪙</div></div>
-        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Серия 🔥</div><div id="streakStat" class="font-extrabold text-orange-300 tabular-nums">0</div></div>
-        <div class="bg-black/35 rounded-xl py-1.5 px-2 border border-white/5"><div class="text-white/50">Рекорд 🏆</div><div id="maxWinStat" class="font-extrabold text-emerald-300 tabular-nums">0</div></div>
+      <div id="subPlinko" class="subgame-panel glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between"><div><h2 class="text-sm font-black gold-text">⚪ Шарики (Plinko)</h2><p class="text-[11px] text-white/55">Кидай шарик — лови x10 по краям!</p></div><span class="text-xs text-white/55">Ставка: <b id="plinkoBetLabel" class="text-amber-300">100 🪙</b></span></div>
+        <div class="w-full rounded-2xl bg-black/50 border border-white/10 p-2 flex flex-col items-center"><canvas id="plinkoCanvas" width="320" height="275" class="w-full max-w-[320px] h-auto block"></canvas></div>
+        <div id="plinkoStatus" class="text-xs font-semibold text-amber-100/85 text-center min-h-[18px]">Выбери ставку и бросай шарик!</div>
+        <div class="grid grid-cols-6 gap-1" id="plinkoBetChips">
+          <button type="button" data-pbet="50" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.06] border border-white/10 text-white/80">50</button>
+          <button type="button" data-pbet="100" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/25 border border-amber-400/80 text-amber-200">100</button>
+          <button type="button" data-pbet="250" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.06] border border-white/10 text-white/80">250</button>
+          <button type="button" data-pbet="500" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.06] border border-white/10 text-white/80">500</button>
+          <button type="button" data-pbet="1000" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-white/[0.06] border border-white/10 text-white/80">1K</button>
+          <button type="button" data-pbet="all" class="pbet-chip py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/25 border border-rose-400/45 text-rose-200">ALL</button>
+        </div>
+        <button id="plinkoDropBtn" type="button" class="spin-btn w-full py-3 rounded-2xl text-slate-950 font-black text-sm uppercase">⚪ Бросить шарик</button>
       </div>
-      <div class="grid grid-cols-6 gap-1.5" id="betChips">
-        <button type="button" data-bet="50" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">50</button>
-        <button type="button" data-bet="100" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-amber-500/30 border border-amber-400 text-amber-200 transition">100</button>
-        <button type="button" data-bet="250" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">250</button>
-        <button type="button" data-bet="500" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">500</button>
-        <button type="button" data-bet="1000" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-white/10 border border-white/10 transition">1K</button>
-        <button type="button" data-bet="all" class="bet-chip py-2 rounded-xl text-xs font-extrabold bg-rose-500/25 border border-rose-400/40 text-rose-200 transition">ALL</button>
+      <div id="subCrash" class="subgame-panel hidden glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between"><div><h2 class="text-sm font-black gold-text">🚀 Ракета (Crash)</h2><p class="text-[11px] text-white/55">Успей забрать до взрыва!</p></div><span class="text-xs text-white/55">Ставка: <b id="crashBetLabel" class="text-amber-300">100 🪙</b></span></div>
+        <div class="relative h-40 rounded-2xl bg-black/50 border border-white/10 flex flex-col items-center justify-center"><div id="rocketEmoji" class="text-4xl transition-transform duration-150">🚀</div><div id="crashMult" class="text-4xl font-black gold-text tabular-nums mt-1">x1.00</div><div id="crashStatus" class="text-xs font-semibold text-white/65 mt-1">Жми «Взлёт» — лови высокий икс!</div></div>
+        <div class="grid grid-cols-2 gap-2"><button id="crashStartBtn" type="button" class="spin-btn py-3 rounded-2xl text-slate-950 font-black text-xs uppercase">🚀 Взлёт</button><button id="crashCashoutBtn" type="button" disabled class="py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-black text-xs uppercase disabled:opacity-35">💰 Забрать</button></div>
       </div>
-      <div class="flex items-center gap-2.5 pt-1">
-        <button id="spinBtn" type="button" class="spin-btn flex-1 py-3.5 rounded-2xl text-slate-950 font-black text-lg tracking-wide uppercase">🎰 КРУТИТЬ</button>
-        <button id="autoBtn" type="button" class="px-4 py-3.5 rounded-2xl font-extrabold text-sm bg-white/10 border border-white/15 text-white active:scale-95 transition">⚡ АВТО</button>
+      <div id="subMines" class="subgame-panel hidden glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between"><div><h2 class="text-sm font-black gold-text">💣 Мины 3×3 (2 мины)</h2><p class="text-[11px] text-white/55">Открывай алмазы!</p></div><div class="text-right"><div class="text-[10px] text-white/45">Множитель</div><div id="minesMult" class="text-sm font-black text-emerald-300">x1.00</div></div></div>
+        <div id="minesGrid" class="grid grid-cols-3 gap-2"></div>
+        <div id="minesStatus" class="text-xs font-semibold text-amber-100/85 text-center min-h-[18px]">Ставка: 100 🪙 — нажми «Начать»</div>
+        <div class="grid grid-cols-2 gap-2"><button id="minesStartBtn" type="button" class="spin-btn py-3 rounded-2xl text-slate-950 font-black text-xs uppercase">💣 Начать</button><button id="minesCashoutBtn" type="button" disabled class="py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-black text-xs uppercase disabled:opacity-35">💰 Забрать</button></div>
       </div>
-    </main>
-    <footer class="grid grid-cols-2 gap-2.5">
-      <button id="bonusBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold text-sm active:scale-95 transition">🎁 Бонус +500 🪙</button>
-      <button id="paytableBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-white/10 border border-white/10 text-white/90 font-bold text-sm active:scale-95 transition">📜 Таблица выплат</button>
-    </footer>
+      <div id="subWheel" class="subgame-panel hidden glass-card rounded-3xl p-4 flex flex-col items-center gap-3">
+        <div class="w-full flex items-center justify-between"><h2 class="text-sm font-black gold-text">🎡 Колесо фортуны</h2><span class="text-[11px] text-emerald-300 font-semibold">Монеты + 🎟️ Фриспины</span></div>
+        <div class="relative flex items-center justify-center my-1"><div class="absolute -top-2.5 z-20 text-2xl">🔻</div><canvas id="wheelCanvas" width="240" height="240" class="w-56 h-56 rounded-full shadow-[0_0_32px_rgba(251,191,36,0.28)]"></canvas></div>
+        <div id="wheelStatus" class="text-xs font-semibold text-amber-100/85 text-center min-h-[18px]">Куда укажет стрелка — то и забираешь!</div>
+        <button id="wheelSpinBtn" type="button" class="spin-btn w-full py-3 rounded-2xl text-slate-950 font-black text-sm uppercase">🎡 Крутить колесо</button>
+      </div>
+      <div id="subCoin" class="subgame-panel hidden glass-card rounded-3xl p-4 flex flex-col items-center gap-3">
+        <div class="w-full flex items-center justify-between"><h2 class="text-sm font-black gold-text">🪙 Монетка x2</h2><span class="text-xs text-white/55">Ставка: <b id="coinBetLabel" class="text-amber-300">100 🪙</b></span></div>
+        <div id="coinDisc" class="coin-3d my-2">🦅</div>
+        <div id="coinStatus" class="text-xs font-semibold text-amber-100/85 text-center min-h-[18px]">Выбери сторону — удвой ставку!</div>
+        <div class="w-full grid grid-cols-2 gap-2.5"><button type="button" id="coinHeadsBtn" class="py-3 rounded-2xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-extrabold text-sm">🦅 Орёл</button><button type="button" id="coinTailsBtn" class="py-3 rounded-2xl bg-purple-500/25 border border-purple-400/45 text-purple-200 font-extrabold text-sm">👑 Решка</button></div>
+      </div>
+    </section>
+    <section id="tabPrizes" class="tab-panel hidden flex-col gap-3">
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5"><h2 class="text-sm font-black gold-text">🚀 Улучшения (навсегда)</h2><div id="boostersList" class="flex flex-col gap-2"></div></div>
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5"><h2 class="text-sm font-black gold-text">⚡ Задания с наградами</h2><div id="questsList" class="flex flex-col gap-2"></div></div>
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5"><div class="flex items-center justify-between"><h2 class="text-sm font-black gold-text">🎁 Магазин призов</h2><span id="prizesCountBadge" class="text-xs text-amber-300 font-bold">0 / 6</span></div><div id="prizesGrid" class="grid grid-cols-2 gap-2.5"></div></div>
+    </section>
+    <section id="tabProfile" class="tab-panel hidden flex-col gap-3">
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between"><div><div class="text-xs text-white/50">Игрок</div><div id="profileName" class="text-lg font-black gold-text">Игрок</div></div><span id="profileRank" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-xs font-bold text-amber-200">🥉 Новичок</span></div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-white/[0.04] rounded-xl p-2.5 border border-white/[0.06]"><div class="text-white/45">Всего игр</div><div id="profSpins" class="text-base font-extrabold text-white mt-0.5 tabular-nums">0</div></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5 border border-white/[0.06]"><div class="text-white/45">Побед</div><div id="profWins" class="text-base font-extrabold text-emerald-300 mt-0.5 tabular-nums">0</div></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5 border border-white/[0.06]"><div class="text-white/45">Рекордный куш</div><div id="profMaxWin" class="text-base font-extrabold text-amber-300 mt-0.5 tabular-nums">0 🪙</div></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5 border border-white/[0.06]"><div class="text-white/45">Лучшая серия 🔥</div><div id="profBestStreak" class="text-base font-extrabold text-orange-300 mt-0.5 tabular-nums">0</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5"><h2 class="text-sm font-black gold-text">🏆 Моя коллекция призов</h2><div id="myPrizesList" class="text-xs text-white/60">Пока пусто — крути слоты или загляни в «🎁 Призы»!</div></div>
+    </section>
+  </div>
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#10061e]/95 border-t border-white/10 px-3 py-2">
+    <div class="max-w-sm mx-auto grid grid-cols-4 gap-1.5">
+      <button type="button" data-tab="tabSlots" class="nav-btn nav-active flex flex-col items-center py-1.5 rounded-xl border border-transparent text-[11px] font-bold"><span class="text-base leading-none mb-0.5">🎰</span>Слоты</button>
+      <button type="button" data-tab="tabGames" class="nav-btn flex flex-col items-center py-1.5 rounded-xl border border-transparent text-white/60 text-[11px] font-bold"><span class="text-base leading-none mb-0.5">🚀</span>Игры</button>
+      <button type="button" data-tab="tabPrizes" class="nav-btn flex flex-col items-center py-1.5 rounded-xl border border-transparent text-white/60 text-[11px] font-bold"><span class="text-base leading-none mb-0.5">🎁</span>Призы</button>
+      <button type="button" data-tab="tabProfile" class="nav-btn flex flex-col items-center py-1.5 rounded-xl border border-transparent text-white/60 text-[11px] font-bold"><span class="text-base leading-none mb-0.5">👤</span>Профиль</button>
+    </div>
+  </nav>
+  <div id="chestModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-sm bg-[#1b0e30] border-2 border-amber-400/70 rounded-3xl p-5 flex flex-col items-center gap-3.5 text-center">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">🎉 Бонусный сундук!</div>
+      <h2 class="text-lg font-black gold-text">Выбери 1 из 3 сундуков</h2>
+      <div class="w-full grid grid-cols-3 gap-2.5 my-1">
+        <button type="button" data-chest="0" class="chest-btn py-5 rounded-2xl bg-amber-500/15 border border-amber-400/45 text-4xl">🎁</button>
+        <button type="button" data-chest="1" class="chest-btn py-5 rounded-2xl bg-amber-500/15 border border-amber-400/45 text-4xl">🎁</button>
+        <button type="button" data-chest="2" class="chest-btn py-5 rounded-2xl bg-amber-500/15 border border-amber-400/45 text-4xl">🎁</button>
+      </div>
+      <div id="chestResult" class="hidden text-sm font-extrabold text-emerald-300"></div>
+      <button id="closeChest" type="button" class="hidden w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs uppercase">Забрать и продолжить</button>
+    </div>
   </div>
   <div id="paytableModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="w-full max-w-sm bg-[#1c0e30] border border-amber-400/40 rounded-3xl p-5 flex flex-col gap-3">
-      <div class="flex items-center justify-between"><h2 class="text-lg font-black gold-text">📜 Таблица выплат</h2><button id="closePaytable" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold">✕</button></div>
-      <div class="space-y-2 text-sm">
-        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>7️⃣ 7️⃣ 7️⃣ — Мега Джекпот</span><span class="font-black text-amber-300">x25</span></div>
-        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>💎 💎 💎 — Алмазный куш</span><span class="font-black text-cyan-300">x15</span></div>
-        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🔔 🔔 🔔 — Золотой звон</span><span class="font-black text-amber-200">x10</span></div>
-        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍀 🍀 🍀 — Удача</span><span class="font-black text-emerald-300">x7</span></div>
-        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍋🍋🍋 или 🍒🍒🍒</span><span class="font-black text-yellow-200">x5</span></div>
+    <div class="w-full max-w-sm bg-[#190d2b] border border-amber-400/35 rounded-3xl p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="text-base font-black gold-text">📜 Таблица выплат</h2><button id="closePaytable" type="button" class="w-8 h-8 rounded-full bg-white/10 text-sm font-bold">✕</button></div>
+      <div class="space-y-1.5 text-xs font-medium">
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>7️⃣ 7️⃣ 7️⃣ — Мега Джекпот + Сундук</span><span class="font-black text-amber-300">x25</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>💎 💎 💎 — Алмазный куш + Сундук</span><span class="font-black text-cyan-300">x15</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🔔 🔔 🔔 — Золотой звон + Сундук</span><span class="font-black text-amber-200">x10</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍀 🍀 🍀 — Удача + Сундук</span><span class="font-black text-emerald-300">x7</span></div>
+        <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>🍋🍋🍋 или 🍒🍒🍒 + Сундук</span><span class="font-black text-yellow-200">x5</span></div>
         <div class="flex justify-between bg-white/5 rounded-xl px-3 py-2"><span>Две одинаковых рядом</span><span class="font-black text-white">x1.5</span></div>
+        <div class="flex justify-between bg-orange-500/15 border border-orange-400/30 rounded-xl px-3 py-2"><span>🔥 Серия побед (2 / 3 / 5+)</span><span class="font-black text-orange-300">x1.2 / x1.5 / x2</span></div>
+        <div class="flex justify-between bg-emerald-500/15 border border-emerald-400/30 rounded-xl px-3 py-2"><span>🎟️ Фриспин</span><span class="font-black text-emerald-300">0 🪙 + x2</span></div>
       </div>
     </div>
   </div>
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
-    <div class="w-full max-w-sm bg-[#1c0e30] border border-amber-400/60 rounded-3xl p-5 flex flex-col gap-3">
-      <div class="flex items-center justify-between"><h2 class="text-lg font-black gold-text">👑 Панель создателя</h2><button id="closeAdmin" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold">✕</button></div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" data-add="1000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+1 000 🪙</button>
-        <button type="button" data-add="10000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+10 000 🪙</button>
-        <button type="button" data-add="100000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+100 000 🪙</button>
-        <button type="button" data-add="1000000" class="admin-add py-2.5 rounded-xl bg-amber-500/25 border border-amber-400/50 font-extrabold text-amber-200">+1 000 000 🪙</button>
+    <div class="w-full max-w-sm bg-[#190d2b] border border-amber-400/50 rounded-3xl p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="text-base font-black gold-text">👑 Панель создателя</h2><button id="closeAdmin" type="button" class="w-8 h-8 rounded-full bg-white/10 text-sm font-bold">✕</button></div>
+      <div id="adminPinBox" class="flex flex-col gap-2.5">
+        <p class="text-xs text-white/65">Введи секретный код создателя:</p>
+        <input id="adminPinInput" type="password" placeholder="Секретный код" class="w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400" />
+        <button id="adminUnlockBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs uppercase">Разблокировать</button>
+        <div id="adminPinErr" class="hidden text-xs text-rose-400 font-semibold text-center">Неверный код!</div>
+      </div>
+      <div id="adminControls" class="hidden flex-col gap-2.5">
+        <p class="text-xs text-emerald-300 font-semibold">✅ Доступ создателя открыт</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-add="1000" class="admin-add py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/45 font-extrabold text-xs text-amber-200">+1 000 🪙</button>
+          <button type="button" data-add="10000" class="admin-add py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/45 font-extrabold text-xs text-amber-200">+10 000 🪙</button>
+          <button type="button" data-add="100000" class="admin-add py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/45 font-extrabold text-xs text-amber-200">+100 000 🪙</button>
+          <button type="button" data-add="1000000" class="admin-add py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/45 font-extrabold text-xs text-amber-200">+1 000 000 🪙</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="adminChestBtn" type="button" class="py-2 rounded-xl bg-purple-500/25 border border-purple-400/45 font-bold text-xs text-purple-200">🎁 Сундук</button>
+          <button id="adminFsBtn" type="button" class="py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/45 font-bold text-xs text-emerald-200">+5 🎟️ Фриспинов</button>
+        </div>
       </div>
     </div>
   </div>
   <script>
-    try { if (window.Telegram && window.Telegram.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } } catch (e) {}
-    const SYMBOLS = ['7️⃣', '💎', '🔔', '🍀', '🍋', '🍒'];
-    const WEIGHTS = [6, 10, 14, 18, 24, 28];
-    const CELL_H = 104;
-    const state = { balance: 1000, bet: 100, streak: 0, maxWin: 0, sound: true, spinning: false, auto: false, currentReels: [0, 1, 2], lastBonus: 0 };
-    try {
-      const saved = JSON.parse(localStorage.getItem('royal_casino_v1') || 'null');
-      if (saved && typeof saved.balance === 'number') { state.balance = saved.balance; state.bet = saved.bet || 100; state.maxWin = saved.maxWin || 0; state.lastBonus = saved.lastBonus || 0; }
-    } catch (e) {}
-    function saveState() { try { localStorage.setItem('royal_casino_v1', JSON.stringify({ balance: state.balance, bet: state.bet, maxWin: state.maxWin, lastBonus: state.lastBonus })); } catch (e) {} }
+    let tgName = 'Игрок';
+    const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    try { if (tgApp) { tgApp.ready(); tgApp.expand(); const u = tgApp.initDataUnsafe && tgApp.initDataUnsafe.user; if (u && u.first_name) tgName = u.first_name; } } catch (e) {}
+    function haptic(t = 'light') { try { if (!tgApp || !tgApp.HapticFeedback) return; if (t === 'success' || t === 'error') tgApp.HapticFeedback.notificationOccurred(t); else tgApp.HapticFeedback.impactOccurred(t); } catch (e) {} }
+    const SYMBOLS = ['7️⃣', '💎', '🔔', '🍀', '🍋', '🍒'], BASE_WEIGHTS = [7, 11, 14, 18, 24, 26], CELL_H = 112;
+    const BOOSTERS = [
+      { id: 'luck', icon: '🍀', name: 'Талисман удачи', desc: 'Чаще редкие символы', price: 2500 },
+      { id: 'fast', icon: '⚡', name: 'Ускоритель бонусов', desc: 'Бонус и колесо в 2× быстрее', price: 4000 },
+      { id: 'gold', icon: '💎', name: 'Золотой множитель', desc: '+20% ко всем выигрышам', price: 10000 },
+    ];
+    const PRIZES = [
+      { id: 'coffee', icon: '☕', name: 'VIP Кофе', price: 500 }, { id: 'airpods', icon: '🎧', name: 'Наушники Pro', price: 2500 },
+      { id: 'iphone', icon: '📱', name: 'iPhone Gold', price: 15000 }, { id: 'rolex', icon: '⌚', name: 'Часы Rolex', price: 50000 },
+      { id: 'lambo', icon: '🏎️', name: 'Ламборгини', price: 250000 }, { id: 'island', icon: '🏝️', name: 'Свой остров', price: 1000000 },
+    ];
+    const QUESTS = [
+      { id: 'q_spins5', title: 'Сыграй 5 раз', reward: 500, check: (s) => s.spins >= 5 },
+      { id: 'q_streak2', title: 'Серия из 2 побед подряд', reward: 1000, check: (s) => s.bestStreak >= 2 },
+      { id: 'q_lvl2', title: 'Достигни 2 уровня', reward: 1500, check: (s) => s.level >= 2 },
+      { id: 'q_prize1', title: 'Получи 1 любой приз', reward: 2000, check: (s) => s.prizes.length >= 1 },
+    ];
+    const WHEEL_SEGMENTS = [
+      { label: '250', val: 250, fs: 0, color: '#6d28d9' }, { label: '2 🎟️', val: 0, fs: 2, color: '#059669' },
+      { label: '1K', val: 1000, fs: 0, color: '#d97706' }, { label: '2.5K', val: 2500, fs: 0, color: '#db2777' },
+      { label: '500', val: 500, fs: 0, color: '#2563eb' }, { label: '5K 🔥', val: 5000, fs: 0, color: '#ca8a04' },
+    ];
+    const state = { balance: 1000, shownBalance: 1000, bet: 100, level: 1, xp: 0, freeSpins: 0, spins: 0, wins: 0, streak: 0, bestStreak: 0, maxWin: 0, fever: 0, sound: true, spinning: false, auto: false, currentReels: [0, 1, 2], lastBonus: 0, lastWheel: 0, prizes: [], boosters: [], claimedQuests: [] };
+    try { const sv = JSON.parse(localStorage.getItem('egor_casino_v4') || 'null'); if (sv && typeof sv.balance === 'number') Object.assign(state, sv, { spinning: false, auto: false, shownBalance: sv.balance }); } catch (e) {}
+    function saveState() { try { localStorage.setItem('egor_casino_v4', JSON.stringify({ balance: state.balance, bet: state.bet, level: state.level, xp: state.xp, freeSpins: state.freeSpins, spins: state.spins, wins: state.wins, bestStreak: state.bestStreak, maxWin: state.maxWin, fever: state.fever, lastBonus: state.lastBonus, lastWheel: state.lastWheel, prizes: state.prizes, boosters: state.boosters, claimedQuests: state.claimedQuests })); } catch (e) {} }
     function fmt(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function getRank(b) { return b >= 300000 ? '👑 Король казино' : b >= 75000 ? '💎 Олигарх' : b >= 15000 ? '🥇 Мажор' : b >= 2500 ? '🥈 Игрок' : '🥉 Новичок'; }
+    function xpNeeded(l) { return l * 100; }
+    function getStreakMult() { return state.streak >= 5 ? 2.0 : state.streak >= 3 ? 1.5 : state.streak >= 2 ? 1.2 : 1.0; }
+    function getGlobalWinMult() { return state.boosters.includes('gold') ? 1.2 : 1.0; }
+    function addXP(amt) {
+      state.xp += amt; let lvl = false;
+      while (state.xp >= xpNeeded(state.level)) { state.xp -= xpNeeded(state.level); state.level += 1; const rw = state.level * 500; state.balance += rw; state.freeSpins += 1; lvl = true; showToast(`⬆️ LVL ${state.level}! +${fmt(rw)} 🪙 и +1 🎟️`); }
+      if (lvl) { playWinSound(true); burstConfetti(); }
+    }
+    let toastTimer = null;
+    function showToast(msg) { const t = document.getElementById('toastBox'); t.textContent = msg; t.classList.remove('opacity-0', '-translate-y-3'); t.classList.add('opacity-100', 'translate-y-0'); clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.add('opacity-0', '-translate-y-3'); t.classList.remove('opacity-100', 'translate-y-0'); }, 2200); }
+    let balRaf = null;
+    function animateBalance() {
+      if (balRaf) cancelAnimationFrame(balRaf); const st = state.shownBalance, tg = state.balance;
+      if (st === tg) { document.getElementById('balanceDisplay').textContent = fmt(tg); return; }
+      const t0 = performance.now();
+      function step(now) { const p = Math.min(1, (now - t0) / 400); state.shownBalance = Math.round(st + (tg - st) * (1 - Math.pow(1 - p, 3))); document.getElementById('balanceDisplay').textContent = fmt(state.shownBalance); if (p < 1) balRaf = requestAnimationFrame(step); else { state.shownBalance = tg; document.getElementById('balanceDisplay').textContent = fmt(tg); } }
+      balRaf = requestAnimationFrame(step);
+    }
     let audioCtx = null;
-    function getAudio() {
-      if (!state.sound) return null;
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-    function playTone(f, d, t = 'sine', v = 0.08, dl = 0) {
-      const ctx = getAudio(); if (!ctx) return;
-      const now = ctx.currentTime + dl, osc = ctx.createOscillator(), g = ctx.createGain();
-      osc.type = t; osc.frequency.setValueAtTime(f, now);
-      g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, now + d);
-      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + d);
-    }
-    function playSpinSound() { for (let i = 0; i < 6; i++) playTone(220 + i * 35, 0.05, 'triangle', 0.05, i * 0.045); }
-    function playStopSound(i) { playTone(180 + i * 55, 0.08, 'square', 0.05); }
-    function playWinSound(big) { (big ? [523, 659, 784, 1046, 1318] : [440, 554, 659]).forEach((n, i) => playTone(n, 0.18, 'triangle', 0.1, i * 0.09)); }
-    function playLoseSound() { playTone(190, 0.12, 'sawtooth', 0.04, 0); playTone(145, 0.18, 'sawtooth', 0.04, 0.1); }
-    function pickSymbolIndex() {
-      let r = Math.random() * WEIGHTS.reduce((a, b) => a + b, 0);
-      for (let i = 0; i < WEIGHTS.length; i++) { r -= WEIGHTS[i]; if (r <= 0) return i; }
-      return SYMBOLS.length - 1;
-    }
+    function getAudio() { if (!state.sound) return null; if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+    function playTone(f, d, t = 'sine', v = 0.08, dl = 0) { const ctx = getAudio(); if (!ctx) return; const now = ctx.currentTime + dl, o = ctx.createOscillator(), g = ctx.createGain(); o.type = t; o.frequency.setValueAtTime(f, now); g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.001, now + d); o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d); }
+    function playSpinSound() { for (let i = 0; i < 6; i++) playTone(210 + i * 30, 0.06, 'triangle', 0.045, i * 0.06); }
+    function playStopSound(i) { playTone(170 + i * 55, 0.09, 'square', 0.045); haptic('light'); }
+    function playWinSound(big) { (big ? [523, 659, 784, 1046, 1318] : [440, 554, 659]).forEach((n, i) => playTone(n, 0.2, 'triangle', 0.09, i * 0.1)); haptic('success'); }
+    function playLoseSound() { playTone(185, 0.12, 'sawtooth', 0.035, 0); playTone(140, 0.18, 'sawtooth', 0.035, 0.11); haptic('error'); }
+    function burstConfetti() { try { if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 72, origin: { y: 0.6 } }); } catch (e) {} }
+    function pickSymbolIndex() { const w = state.boosters.includes('luck') ? [12, 15, 16, 18, 20, 19] : BASE_WEIGHTS; let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return i; } return SYMBOLS.length - 1; }
     const reelEls = [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')];
-    function initReels() {
-      reelEls.forEach((el, idx) => { el.innerHTML = `<div class="reel-cell">${SYMBOLS[state.currentReels[idx]]}</div>`; el.style.transition = 'none'; el.style.transform = 'translateY(0px)'; });
+    const reelWinBoxes = [document.getElementById('reelWin0'), document.getElementById('reelWin1'), document.getElementById('reelWin2')];
+    function initReels() { reelEls.forEach((el, i) => { el.innerHTML = `<div class="reel-cell">${SYMBOLS[state.currentReels[i]]}</div>`; el.style.transition = 'none'; el.style.transform = 'translateY(0px)'; }); }
+    function clearReelHighlights() { reelWinBoxes.forEach((b) => b.classList.remove('reel-win')); }
+    function renderShopTab() {
+      document.getElementById('boostersList').innerHTML = BOOSTERS.map((b) => { const own = state.boosters.includes(b.id); return `<div class="flex items-center justify-between gap-2 bg-white/[0.04] border ${own ? 'border-emerald-400/40 bg-emerald-500/10' : 'border-white/[0.08]'} rounded-2xl px-3 py-2.5"><div class="flex items-center gap-2.5"><span class="text-2xl">${b.icon}</span><div class="flex flex-col"><span class="text-xs font-bold text-white">${b.name}</span><span class="text-[10px] text-white/55">${b.desc}</span></div></div><button type="button" data-booster="${b.id}" ${own ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 ${own ? 'bg-emerald-500/30 text-emerald-200' : 'bg-amber-500/25 border border-amber-400/45 text-amber-200'}">${own ? '✅ Активно' : fmt(b.price) + ' 🪙'}</button></div>`; }).join('');
+      document.getElementById('prizesCountBadge').textContent = `${state.prizes.length} / ${PRIZES.length}`;
+      document.getElementById('prizesGrid').innerHTML = PRIZES.map((p) => { const own = state.prizes.includes(p.id); return `<div class="rounded-2xl p-3 border ${own ? 'bg-emerald-500/15 border-emerald-400/40' : 'bg-white/[0.04] border-white/10'} flex flex-col items-center text-center gap-1.5"><div class="text-3xl">${p.icon}</div><div class="text-xs font-bold text-white">${p.name}</div><button type="button" data-buy="${p.id}" ${own ? 'disabled' : ''} class="w-full py-1.5 rounded-xl text-[11px] font-extrabold ${own ? 'bg-emerald-500/30 text-emerald-200' : 'bg-amber-500/25 border border-amber-400/40 text-amber-200'}">${own ? '✅ Куплено' : fmt(p.price) + ' 🪙'}</button></div>`; }).join('');
+      document.getElementById('questsList').innerHTML = QUESTS.map((q) => { const cl = state.claimedQuests.includes(q.id), dn = q.check(state); return `<div class="flex items-center justify-between gap-2 bg-white/[0.04] border border-white/[0.08] rounded-2xl px-3 py-2.5"><div class="flex flex-col"><span class="text-xs font-bold text-white/90">${q.title}</span><span class="text-[11px] text-amber-300 font-semibold">+${fmt(q.reward)} 🪙</span></div><button type="button" data-quest="${q.id}" ${cl || !dn ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${cl ? 'bg-white/10 text-white/40' : dn ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-white/35'}">${cl ? 'Забрано' : dn ? 'Забрать' : 'В процессе'}</button></div>`; }).join('');
+      document.getElementById('myPrizesList').innerHTML = state.prizes.length === 0 ? 'Пока пусто — крути слоты или загляни в «🎁 Призы»!' : `<div class="flex flex-wrap gap-2">${state.prizes.map((id) => { const p = PRIZES.find((x) => x.id === id); return p ? `<span class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-100 font-bold text-xs">${p.icon} ${p.name}</span>` : ''; }).join('')}</div>`;
+    }
+    function updateCooldownButtons() {
+      const now = Date.now(), fm = state.boosters.includes('fast') ? 0.5 : 1;
+      const bLeft = state.balance >= 100 ? Math.max(0, Math.ceil((60000 * fm - (now - state.lastBonus)) / 1000)) : 0;
+      document.getElementById('bonusBtn').textContent = bLeft > 0 ? `⏳ Бонус (${bLeft}с)` : '🎁 Бонус +500 🪙';
+      const wLeft = Math.max(0, Math.ceil((45000 * fm - (now - state.lastWheel)) / 1000));
+      if (!wheelBusy) document.getElementById('wheelSpinBtn').textContent = wLeft > 0 ? `⏳ Колесо (${wLeft}с)` : '🎡 Крутить колесо';
     }
     function updateUI() {
-      document.getElementById('balanceDisplay').textContent = fmt(state.balance);
-      document.getElementById('rankBadge').textContent = getRank(state.balance);
-      document.getElementById('betStat').textContent = `${fmt(state.bet)} 🪙`;
-      document.getElementById('streakStat').textContent = String(state.streak);
-      document.getElementById('maxWinStat').textContent = fmt(state.maxWin);
-      document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
-      document.querySelectorAll('.bet-chip').forEach((btn) => {
-        const val = btn.dataset.bet;
-        const active = (val === 'all' && state.bet === state.balance && state.balance > 0) || (val !== 'all' && Number(val) === state.bet);
-        btn.classList.toggle('bg-amber-500/30', active); btn.classList.toggle('border-amber-400', active); btn.classList.toggle('text-amber-200', active);
-      });
-      const autoBtn = document.getElementById('autoBtn');
-      autoBtn.textContent = state.auto ? '⏹ СТОП' : '⚡ АВТО';
+      const rank = getRank(state.balance), need = xpNeeded(state.level);
+      animateBalance(); document.getElementById('lvlBadge').textContent = `LVL ${state.level}`; document.getElementById('rankBadge').textContent = rank;
+      document.getElementById('xpBar').style.width = `${Math.min(100, Math.round((state.xp / need) * 100))}%`; document.getElementById('xpText').textContent = `${state.xp} / ${need} XP`;
+      document.getElementById('betStat').textContent = `${fmt(state.bet)} 🪙`; document.getElementById('coinBetLabel').textContent = `${fmt(state.bet)} 🪙`;
+      document.getElementById('crashBetLabel').textContent = `${fmt(state.bet)} 🪙`; document.getElementById('plinkoBetLabel').textContent = `${fmt(state.bet)} 🪙`;
+      document.getElementById('streakStat').textContent = String(state.streak); document.getElementById('freeSpinsStat').textContent = String(state.freeSpins);
+      document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇'; document.getElementById('feverCount').textContent = `${state.fever} / 10`;
+      document.getElementById('feverBar').style.width = `${Math.min(100, state.fever * 10)}%`;
+      const sm = getStreakMult(), cp = document.getElementById('comboPill'), mc = document.getElementById('machineCard');
+      if (sm > 1) { cp.textContent = `🔥 Комбо x${sm}`; cp.classList.remove('hidden'); mc.classList.toggle('fire-mode', sm >= 1.5); } else { cp.classList.add('hidden'); mc.classList.remove('fire-mode'); }
+      const sb = document.getElementById('spinBtn'); sb.textContent = state.freeSpins > 0 ? `🎟️ ФРИСПИН (${state.freeSpins}) x2` : '🎰 КРУТИТЬ'; sb.classList.toggle('free-spin-mode', state.freeSpins > 0);
+      document.getElementById('profileName').textContent = tgName; document.getElementById('profileRank').textContent = rank; document.getElementById('profSpins').textContent = fmt(state.spins);
+      document.getElementById('profWins').textContent = fmt(state.wins); document.getElementById('profMaxWin').textContent = `${fmt(state.maxWin)} 🪙`; document.getElementById('profBestStreak').textContent = String(state.bestStreak);
+      document.querySelectorAll('.bet-chip').forEach((b) => { const v = b.dataset.bet; if (v === 'half' || v === 'x2') return; const a = (v === 'all' && state.bet === state.balance && state.balance > 0) || (v !== 'all' && Number(v) === state.bet); b.classList.toggle('bg-amber-500/25', a); b.classList.toggle('border-amber-400/80', a); b.classList.toggle('text-amber-200', a); });
+      document.querySelectorAll('.pbet-chip').forEach((b) => { const v = b.dataset.pbet, a = (v === 'all' && state.bet === state.balance && state.balance > 0) || (v !== 'all' && Number(v) === state.bet); b.classList.toggle('bg-amber-500/25', a); b.classList.toggle('border-amber-400/80', a); b.classList.toggle('text-amber-200', a); });
+      document.getElementById('autoBtn').textContent = state.auto ? '⏹ СТОП' : '⚡ АВТО';
+      if (!minesState.active) document.getElementById('minesStatus').textContent = `Ставка: ${fmt(state.bet)} 🪙 — нажми «Начать»`;
+      renderShopTab(); updateCooldownButtons();
     }
-    function setStatus(txt, cls = 'text-amber-100/90') { const el = document.getElementById('statusText'); el.className = `text-sm font-bold ${cls}`; el.textContent = txt; }
+    function setStatus(txt, cls = 'text-amber-100/90') { const el = document.getElementById('statusText'); el.className = `text-[13px] font-semibold ${cls}`; el.textContent = txt; }
+    document.querySelectorAll('.nav-btn').forEach((btn) => { btn.addEventListener('click', () => { document.querySelectorAll('.tab-panel').forEach((p) => { p.classList.add('hidden'); p.classList.remove('flex'); }); const t = document.getElementById(btn.dataset.tab); t.classList.remove('hidden'); t.classList.add('flex'); document.querySelectorAll('.nav-btn').forEach((b) => { b.classList.remove('nav-active'); b.classList.add('text-white/60'); }); btn.classList.add('nav-active'); btn.classList.remove('text-white/60'); playTone(460, 0.04, 'sine', 0.04); haptic('light'); }); });
+    document.querySelectorAll('.subgame-btn').forEach((btn) => { btn.addEventListener('click', () => { document.querySelectorAll('.subgame-panel').forEach((p) => { p.classList.add('hidden'); p.classList.remove('flex'); }); const t = document.getElementById(btn.dataset.subgame); t.classList.remove('hidden'); t.classList.add('flex'); document.querySelectorAll('.subgame-btn').forEach((b) => { b.classList.remove('subtab-active'); b.classList.add('text-white/65'); }); btn.classList.add('subtab-active'); btn.classList.remove('text-white/65'); playTone(500, 0.04, 'sine', 0.04); haptic('light'); }); });
+    const chestModal = document.getElementById('chestModal'), chestResult = document.getElementById('chestResult'), closeChest = document.getElementById('closeChest');
+    let chestOpened = false;
+    function openBonusChest() { chestOpened = false; chestResult.classList.add('hidden'); closeChest.classList.add('hidden'); document.querySelectorAll('.chest-btn').forEach((b) => { b.disabled = false; b.textContent = '🎁'; b.classList.remove('opacity-40', 'bg-emerald-500/30'); }); chestModal.classList.remove('hidden'); chestModal.classList.add('flex'); }
+    document.querySelectorAll('.chest-btn').forEach((btn) => { btn.addEventListener('click', () => { if (chestOpened) return; chestOpened = true; const un = PRIZES.filter((p) => !state.prizes.includes(p.id) && p.price <= 15000), r = Math.random(); let msg = ''; if (un.length > 0 && r < 0.35) { const p = un[Math.floor(Math.random() * un.length)]; state.prizes.push(p.id); btn.textContent = p.icon; msg = `🏆 Редкий приз: ${p.icon} ${p.name}!`; } else if (r < 0.65) { const fs = [2, 3][Math.floor(Math.random() * 2)]; state.freeSpins += fs; btn.textContent = '🎟️'; msg = `🎟️ +${fs} бесплатных спина (x2)!`; } else { const c = [750, 1500, 2500, 4000][Math.floor(Math.random() * 4)]; state.balance += c; btn.textContent = '💰'; msg = `💰 В сундуке +${fmt(c)} 🪙!`; } document.querySelectorAll('.chest-btn').forEach((b) => { if (b !== btn) b.classList.add('opacity-40'); else b.classList.add('bg-emerald-500/30'); b.disabled = true; }); chestResult.textContent = msg; chestResult.classList.remove('hidden'); closeChest.classList.remove('hidden'); playWinSound(true); burstConfetti(); saveState(); updateUI(); }); });
+    closeChest.addEventListener('click', () => { chestModal.classList.add('hidden'); chestModal.classList.remove('flex'); });
     let autoTimer = null;
     function spin() {
-      if (state.spinning) return;
-      if (state.bet > state.balance && state.balance > 0) state.bet = state.balance;
-      if (state.balance < state.bet || state.bet <= 0) { state.auto = false; setStatus('Недостаточно монет! Жми «🎁 Бонус +500 🪙»', 'text-rose-300'); playLoseSound(); updateUI(); return; }
-      state.spinning = true; const bet = state.bet; state.balance -= bet; saveState(); updateUI();
+      if (state.spinning) return; const isFree = state.freeSpins > 0;
+      if (!isFree && state.bet > state.balance && state.balance > 0) state.bet = state.balance;
+      if (!isFree && (state.balance < state.bet || state.bet <= 0)) { state.auto = false; setStatus('Недостаточно монет! Жми «🎁 Бонус +500 🪙»', 'text-rose-300'); playLoseSound(); updateUI(); return; }
+      state.spinning = true; clearReelHighlights(); const bet = Math.max(50, state.bet);
+      if (isFree) state.freeSpins -= 1; else state.balance -= bet;
+      state.spins += 1; state.fever = Math.min(10, state.fever + 1); addXP(15); saveState(); updateUI();
       document.getElementById('spinBtn').disabled = true; document.getElementById('machineCard').classList.remove('win-glow');
-      setStatus('Барабаны крутятся...', 'text-amber-200'); playSpinSound();
-      const results = [pickSymbolIndex(), pickSymbolIndex(), pickSymbolIndex()];
-      reelEls.forEach((el, idx) => {
-        const steps = 14 + idx * 5, cells = [SYMBOLS[state.currentReels[idx]]];
-        for (let i = 0; i < steps - 1; i++) cells.push(SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
-        cells.push(SYMBOLS[results[idx]]);
-        el.style.transition = 'none'; el.style.transform = 'translateY(0px)';
-        el.innerHTML = cells.map((s) => `<div class="reel-cell">${s}</div>`).join('');
-        void el.offsetHeight;
-        const dur = 0.9 + idx * 0.35;
-        el.style.transition = `transform ${dur}s cubic-bezier(0.12, 0.85, 0.18, 1)`;
-        el.style.transform = `translateY(-${steps * CELL_H}px)`;
-        setTimeout(() => playStopSound(idx), dur * 1000);
-      });
+      setStatus(isFree ? '🎟️ Фриспин x2! Барабаны крутятся...' : 'Барабаны плавно крутятся...', isFree ? 'text-emerald-300' : 'text-amber-200');
+      playSpinSound(); haptic('medium');
+      const res = [pickSymbolIndex(), pickSymbolIndex(), pickSymbolIndex()], durs = [1.6, 2.3, 3.1], stp = [12, 17, 22];
+      reelEls.forEach((el, idx) => { const s = stp[idx], cells = [SYMBOLS[state.currentReels[idx]]]; for (let i = 0; i < s - 1; i++) cells.push(SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]); cells.push(SYMBOLS[res[idx]]); el.style.transition = 'none'; el.style.transform = 'translateY(0px)'; el.innerHTML = cells.map((x) => `<div class="reel-cell">${x}</div>`).join(''); void el.offsetHeight; el.style.transition = `transform ${durs[idx]}s cubic-bezier(0.15,0.85,0.2,1)`; el.style.transform = `translateY(-${s * CELL_H}px)`; setTimeout(() => playStopSound(idx), durs[idx] * 1000); });
       setTimeout(() => {
-        state.currentReels = results; initReels();
-        const [a, b, c] = results; let mult = 0, label = '', big = false;
-        if (a === b && b === c) {
-          big = true; const m = [25, 15, 10, 7, 5, 5], nm = ['🔥 МЕГА ДЖЕКПОТ 7️⃣7️⃣7️⃣!', '💎 АЛМАЗНЫЙ КУШ!', '🔔 ЗОЛОТОЙ ЗВОН!', '🍀 ТРИ КЛЕВЕРА!', '🍋 ТРИ ЛИМОНА!', '🍒 ТРИ ВИШНИ!'];
-          mult = m[a]; label = `${nm[a]} (x${mult})`;
-        } else if (a === b || b === c) { mult = 1.5; label = '✨ Пара рядом! (x1.5)'; }
-        const win = Math.floor(bet * mult);
-        if (win > 0) {
-          state.balance += win; state.streak += 1; if (win > state.maxWin) state.maxWin = win;
-          setStatus(`${label}  +${fmt(win)} 🪙`, big ? 'text-amber-300' : 'text-emerald-300'); playWinSound(big);
-          if (big) { document.getElementById('machineCard').classList.add('win-glow'); try { if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } }); } catch (e) {} }
-        } else { state.streak = 0; setStatus(`Мимо... -${fmt(bet)} 🪙`, 'text-white/60'); playLoseSound(); }
+        state.currentReels = res; initReels(); const [a, b, c] = res; let mult = 0, label = '', big = false;
+        if (a === b && b === c) { big = true; const m = [25, 15, 10, 7, 5, 5], nm = ['🔥 МЕГА ДЖЕКПОТ 7️⃣7️⃣7️⃣!', '💎 АЛМАЗНЫЙ КУШ!', '🔔 ЗОЛОТОЙ ЗВОН!', '🍀 ТРИ КЛЕВЕРА!', '🍋 ТРИ ЛИМОНА!', '🍒 ТРИ ВИШНИ!']; mult = m[a]; label = `${nm[a]} (x${mult})`; reelWinBoxes.forEach((bx) => bx.classList.add('reel-win')); }
+        else if (a === b) { mult = 1.5; label = '✨ Пара рядом! (x1.5)'; reelWinBoxes[0].classList.add('reel-win'); reelWinBoxes[1].classList.add('reel-win'); }
+        else if (b === c) { mult = 1.5; label = '✨ Пара рядом! (x1.5)'; reelWinBoxes[1].classList.add('reel-win'); reelWinBoxes[2].classList.add('reel-win'); }
+        const ft = state.fever >= 10; if (ft) state.fever = 0;
+        if (mult > 0) { state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; const win = Math.floor(bet * mult * getStreakMult() * getGlobalWinMult() * (isFree ? 2 : 1)); state.balance += win; if (win > state.maxWin) state.maxWin = win; addXP(big ? 40 : 15); setStatus(`${label}  +${fmt(win)} 🪙`, big ? 'text-amber-300' : 'text-emerald-300'); showToast(`+${fmt(win)} 🪙`); playWinSound(big); if (big) { state.auto = false; document.getElementById('machineCard').classList.add('win-glow'); burstConfetti(); setTimeout(openBonusChest, 650); } }
+        else { state.streak = 0; setStatus(isFree ? 'Мимо (фриспин, баланс целый!)' : `Мимо... -${fmt(bet)} 🪙`, 'text-white/60'); playLoseSound(); }
+        if (ft && !big) { state.auto = false; showToast('🔥 СУПЕР-СПИН! Сундук!'); setTimeout(openBonusChest, 500); }
         state.spinning = false; document.getElementById('spinBtn').disabled = false; saveState(); updateUI();
-        if (state.auto) { clearTimeout(autoTimer); autoTimer = setTimeout(() => { if (state.auto) spin(); }, 550); }
-      }, 1700);
+        if (state.auto) { clearTimeout(autoTimer); autoTimer = setTimeout(() => { if (state.auto) spin(); }, 900); }
+      }, 3250);
     }
     document.getElementById('spinBtn').addEventListener('click', spin);
     document.getElementById('autoBtn').addEventListener('click', () => { state.auto = !state.auto; updateUI(); if (state.auto && !state.spinning) spin(); if (!state.auto) clearTimeout(autoTimer); });
     document.getElementById('soundBtn').addEventListener('click', () => { state.sound = !state.sound; updateUI(); });
-    document.getElementById('betChips').addEventListener('click', (e) => {
-      const btn = e.target.closest('.bet-chip'); if (!btn || state.spinning) return;
-      const val = btn.dataset.bet; state.bet = val === 'all' ? (state.balance > 0 ? state.balance : state.bet) : Number(val);
-      playTone(480, 0.05, 'sine', 0.05); saveState(); updateUI();
+    document.getElementById('betChips').addEventListener('click', (e) => { const btn = e.target.closest('.bet-chip'); if (!btn || state.spinning) return; const v = btn.dataset.bet; if (v === 'half') state.bet = Math.max(10, Math.floor(state.bet / 2)); else if (v === 'x2') state.bet = state.balance > 0 ? Math.min(state.balance, state.bet * 2) : state.bet * 2; else if (v === 'all') state.bet = state.balance > 0 ? state.balance : state.bet; else state.bet = Number(v); playTone(480, 0.05, 'sine', 0.05); haptic('light'); saveState(); updateUI(); });
+    document.getElementById('bonusBtn').addEventListener('click', () => { const now = Date.now(), cd = state.boosters.includes('fast') ? 30000 : 60000; if (state.balance >= 100 && now - state.lastBonus < cd) { setStatus(`Бонус через ${Math.ceil((cd - (now - state.lastBonus)) / 1000)} сек.`, 'text-amber-200'); return; } state.balance += 500; state.lastBonus = now; playWinSound(false); showToast('🎁 +500 🪙'); setStatus('🎁 Бонус получен: +500 🪙!', 'text-emerald-300'); saveState(); updateUI(); });
+    const crashState = { active: false, bet: 0, mult: 1.0, crashAt: 2.0, raf: null, t0: 0 };
+    document.getElementById('crashStartBtn').addEventListener('click', () => {
+      if (crashState.active) return; const bet = Math.min(state.bet, state.balance); if (bet <= 0) { showToast('Нет монет!'); playLoseSound(); return; }
+      state.balance -= bet; state.spins += 1; addXP(12); crashState.active = true; crashState.bet = bet; crashState.mult = 1.0; const r = Math.random(); crashState.crashAt = r < 0.15 ? 1.15 : Math.min(18, 1 / (1 - r * 0.92)); crashState.t0 = performance.now();
+      document.getElementById('crashStartBtn').disabled = true; document.getElementById('crashCashoutBtn').disabled = false; document.getElementById('rocketEmoji').textContent = '🚀'; document.getElementById('crashStatus').textContent = 'Ракета набирает высоту...'; playSpinSound(); haptic('medium'); saveState(); updateUI();
+      function tick(now) { if (!crashState.active) return; const sec = (now - crashState.t0) / 1000; crashState.mult = Math.pow(1.22, sec * 2.1); document.getElementById('crashMult').textContent = `x${crashState.mult.toFixed(2)}`; document.getElementById('rocketEmoji').style.transform = `translateY(-${Math.min(24, sec * 8)}px)`; document.getElementById('crashCashoutBtn').textContent = `💰 Забрать ${fmt(Math.floor(crashState.bet * crashState.mult * getGlobalWinMult()))}`; if (crashState.mult >= crashState.crashAt) { crashState.active = false; state.streak = 0; document.getElementById('rocketEmoji').textContent = '💥'; document.getElementById('crashStatus').textContent = `💥 Взрыв на x${crashState.crashAt.toFixed(2)}! -${fmt(crashState.bet)} 🪙`; document.getElementById('crashStartBtn').disabled = false; document.getElementById('crashCashoutBtn').disabled = true; document.getElementById('crashCashoutBtn').textContent = '💰 Забрать'; playLoseSound(); saveState(); updateUI(); return; } crashState.raf = requestAnimationFrame(tick); }
+      crashState.raf = requestAnimationFrame(tick);
     });
-    document.getElementById('bonusBtn').addEventListener('click', () => {
-      const now = Date.now();
-      if (state.balance >= 100 && now - state.lastBonus < 60000) { setStatus(`Бонус через ${Math.ceil((60000 - (now - state.lastBonus)) / 1000)} сек.`, 'text-amber-200'); return; }
-      state.balance += 500; state.lastBonus = now; playWinSound(false); setStatus('🎁 Бонус получен: +500 🪙!', 'text-emerald-300'); saveState(); updateUI();
-    });
-    const pm = document.getElementById('paytableModal');
-    document.getElementById('paytableBtn').addEventListener('click', () => { pm.classList.remove('hidden'); pm.classList.add('flex'); });
-    document.getElementById('closePaytable').addEventListener('click', () => { pm.classList.add('hidden'); pm.classList.remove('flex'); });
-    let tapCount = 0, tapTimer = null; const am = document.getElementById('adminModal');
-    document.getElementById('balanceBtn').addEventListener('click', () => {
-      tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
-      if (tapCount >= 5) { tapCount = 0; am.classList.remove('hidden'); am.classList.add('flex'); playWinSound(false); }
-    });
+    document.getElementById('crashCashoutBtn').addEventListener('click', () => { if (!crashState.active) return; crashState.active = false; if (crashState.raf) cancelAnimationFrame(crashState.raf); const w = Math.floor(crashState.bet * crashState.mult * getGlobalWinMult()); state.balance += w; state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; if (w > state.maxWin) state.maxWin = w; addXP(20); document.getElementById('crashStatus').textContent = `✅ Успел! +${fmt(w)} 🪙 на x${crashState.mult.toFixed(2)}`; document.getElementById('crashStartBtn').disabled = false; document.getElementById('crashCashoutBtn').disabled = true; document.getElementById('crashCashoutBtn').textContent = '💰 Забрать'; showToast(`🚀 +${fmt(w)} 🪙`); playWinSound(crashState.mult >= 2.5); if (crashState.mult >= 2.5) burstConfetti(); saveState(); updateUI(); });
+    const MINES_MULTS = [1.0, 1.35, 1.85, 2.6, 3.8, 5.8, 9.5, 16.0], minesState = { active: false, bet: 0, bombs: [], opened: [], mult: 1.0 };
+    function renderMinesGrid() { document.getElementById('minesGrid').innerHTML = Array.from({ length: 9 }, (_, i) => { const op = minesState.opened.includes(i), bm = minesState.bombs.includes(i); let c = '❔', cl = 'bg-white/[0.06] border-white/15'; if (op) { c = bm ? '💥' : '💎'; cl = bm ? 'bg-rose-500/35 border-rose-400' : 'bg-emerald-500/25 border-emerald-400/60'; } else if (!minesState.active && minesState.bombs.length > 0 && bm) { c = '💣'; cl = 'bg-rose-500/15 border-rose-400/35 opacity-75'; } return `<button type="button" data-mine="${i}" class="h-16 rounded-2xl border text-2xl font-bold flex items-center justify-center ${cl}">${c}</button>`; }).join(''); document.getElementById('minesMult').textContent = `x${minesState.mult.toFixed(2)}`; document.getElementById('minesCashoutBtn').disabled = !(minesState.active && minesState.opened.length > 0); document.getElementById('minesStartBtn').disabled = minesState.active; }
+    document.getElementById('minesStartBtn').addEventListener('click', () => { const bet = Math.min(state.bet, state.balance); if (bet <= 0) { showToast('Нет монет!'); playLoseSound(); return; } state.balance -= bet; state.spins += 1; addXP(10); const cs = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5); minesState.active = true; minesState.bet = bet; minesState.bombs = cs.slice(0, 2); minesState.opened = []; minesState.mult = 1.0; document.getElementById('minesStatus').textContent = `В игре: ${fmt(bet)} 🪙 — открывай клетки!`; playTone(420, 0.06, 'triangle', 0.06); saveState(); updateUI(); renderMinesGrid(); });
+    document.getElementById('minesGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-mine]'); if (!b || !minesState.active) return; const idx = Number(b.dataset.mine); if (minesState.opened.includes(idx)) return; minesState.opened.push(idx); if (minesState.bombs.includes(idx)) { minesState.active = false; state.streak = 0; document.getElementById('minesStatus').textContent = `💥 Бабах! -${fmt(minesState.bet)} 🪙`; playLoseSound(); saveState(); updateUI(); renderMinesGrid(); } else { minesState.mult = MINES_MULTS[minesState.opened.length] || 16.0; const pot = Math.floor(minesState.bet * minesState.mult * getGlobalWinMult()); document.getElementById('minesStatus').textContent = `💎 Алмаз! Забрать: ${fmt(pot)} 🪙`; playTone(520 + minesState.opened.length * 75, 0.1, 'triangle', 0.08); if (minesState.opened.length === 7) { minesState.active = false; state.balance += pot; state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; if (pot > state.maxWin) state.maxWin = pot; addXP(35); document.getElementById('minesStatus').textContent = `🏆 ВСЕ АЛМАЗЫ! +${fmt(pot)} 🪙`; showToast(`+${fmt(pot)} 🪙`); playWinSound(true); burstConfetti(); saveState(); updateUI(); } renderMinesGrid(); } });
+    document.getElementById('minesCashoutBtn').addEventListener('click', () => { if (!minesState.active || minesState.opened.length === 0) return; const w = Math.floor(minesState.bet * minesState.mult * getGlobalWinMult()); minesState.active = false; state.balance += w; state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; if (w > state.maxWin) state.maxWin = w; addXP(15); document.getElementById('minesStatus').textContent = `💰 Забрал +${fmt(w)} 🪙!`; showToast(`+${fmt(w)} 🪙`); playWinSound(w >= minesState.bet * 3); if (w >= minesState.bet * 3) burstConfetti(); saveState(); updateUI(); renderMinesGrid(); });
+    const wheelCanvas = document.getElementById('wheelCanvas'), wCtx = wheelCanvas.getContext('2d'); let wheelAngleRad = 0, wheelBusy = false;
+    function drawWheel(rot) { const cx = 120, cy = 120, r = 112, sl = (Math.PI * 2) / WHEEL_SEGMENTS.length; wCtx.clearRect(0, 0, 240, 240); WHEEL_SEGMENTS.forEach((seg, i) => { const a0 = rot + i * sl - Math.PI / 2, a1 = a0 + sl; wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, a0, a1); wCtx.closePath(); wCtx.fillStyle = seg.color; wCtx.fill(); wCtx.strokeStyle = 'rgba(255,255,255,0.22)'; wCtx.lineWidth = 2; wCtx.stroke(); wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(a0 + sl / 2); wCtx.fillStyle = '#fff'; wCtx.font = '800 16px sans-serif'; wCtx.textAlign = 'right'; wCtx.fillText(seg.label, r - 18, 6); wCtx.restore(); }); wCtx.beginPath(); wCtx.arc(cx, cy, r, 0, Math.PI * 2); wCtx.strokeStyle = '#fbbf24'; wCtx.lineWidth = 5; wCtx.stroke(); wCtx.beginPath(); wCtx.arc(cx, cy, 22, 0, Math.PI * 2); wCtx.fillStyle = '#190d2b'; wCtx.fill(); wCtx.strokeStyle = '#fbbf24'; wCtx.lineWidth = 3; wCtx.stroke(); wCtx.fillStyle = '#fde047'; wCtx.font = 'bold 16px sans-serif'; wCtx.textAlign = 'center'; wCtx.fillText('👑', cx, cy + 6); }
+    document.getElementById('wheelSpinBtn').addEventListener('click', () => { if (wheelBusy) return; const now = Date.now(), cd = state.boosters.includes('fast') ? 22500 : 45000, left = cd - (now - state.lastWheel); if (left > 0) { showToast(`⏳ Колесо через ${Math.ceil(left / 1000)} сек.`); return; } wheelBusy = true; state.lastWheel = now; document.getElementById('wheelSpinBtn').disabled = true; document.getElementById('wheelStatus').textContent = '🎡 Колесо крутится...'; playSpinSound(); const wi = Math.floor(Math.random() * WHEEL_SEGMENTS.length), sl = (Math.PI * 2) / WHEEL_SEGMENTS.length, to = (Math.PI * 2) - (wi * sl + sl / 2), sr = wheelAngleRad % (Math.PI * 2), fr = sr + Math.PI * 10 + ((to - sr + Math.PI * 4) % (Math.PI * 2)), t0 = performance.now(); function aw(t) { const p = Math.min(1, (t - t0) / 3300); wheelAngleRad = sr + (fr - sr) * (1 - Math.pow(1 - p, 4)); drawWheel(wheelAngleRad); if (p < 1) requestAnimationFrame(aw); else { const seg = WHEEL_SEGMENTS[wi]; if (seg.fs > 0) { state.freeSpins += seg.fs; document.getElementById('wheelStatus').textContent = `🎟️ +${seg.fs} фриспина (x2)!`; showToast(`🎟️ +${seg.fs} Фриспина!`); } else { state.balance += seg.val; if (seg.val > state.maxWin) state.maxWin = seg.val; document.getElementById('wheelStatus').textContent = `🎉 Выпало +${fmt(seg.val)} 🪙!`; showToast(`🎡 +${fmt(seg.val)} 🪙`); } addXP(15); playWinSound(seg.val >= 1000 || seg.fs > 0); if (seg.val >= 1000 || seg.fs > 0) burstConfetti(); wheelBusy = false; document.getElementById('wheelSpinBtn').disabled = false; saveState(); updateUI(); } } requestAnimationFrame(aw); });
+    let coinBusy = false, coinRot = 0;
+    function playCoin(ch) { if (coinBusy) return; const bet = Math.min(state.bet, state.balance); if (bet <= 0) { showToast('Нет монет!'); playLoseSound(); return; } coinBusy = true; state.balance -= bet; state.spins += 1; addXP(10); saveState(); updateUI(); playSpinSound(); const res = Math.random() < 0.5 ? 'heads' : 'tails'; coinRot += 1080; const d = document.getElementById('coinDisc'); d.style.transform = `rotateY(${coinRot}deg)`; document.getElementById('coinStatus').textContent = 'Монета в воздухе...'; setTimeout(() => { d.textContent = res === 'heads' ? '🦅' : '👑'; if (res === ch) { const w = Math.floor(bet * 2 * getGlobalWinMult()); state.balance += w; state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; if (w > state.maxWin) state.maxWin = w; document.getElementById('coinStatus').textContent = `🎉 Угадал! +${fmt(w)} 🪙`; showToast(`+${fmt(w)} 🪙`); playWinSound(false); } else { state.streak = 0; document.getElementById('coinStatus').textContent = `💨 Мимо... -${fmt(bet)} 🪙`; playLoseSound(); } coinBusy = false; saveState(); updateUI(); }, 1150); }
+    document.getElementById('coinHeadsBtn').addEventListener('click', () => playCoin('heads')); document.getElementById('coinTailsBtn').addEventListener('click', () => playCoin('tails'));
+    const plinkoCanvas = document.getElementById('plinkoCanvas'), pCtx = plinkoCanvas.getContext('2d'), PW = 320, PH = 275;
+    const PLINKO_MULTS = [10, 3, 1.5, 0.7, 0.3, 0.7, 1.5, 3, 10], PLINKO_COLORS = ['#dc2626', '#ea580c', '#059669', '#4338ca', '#312e81', '#4338ca', '#059669', '#ea580c', '#dc2626'];
+    const pPegs = [], pBalls = [], bucketFlash = new Array(9).fill(0); let plinkoRaf = null;
+    function initPlinkoPegs() { pPegs.length = 0; for (let r = 0; r < 8; r++) { const cnt = r + 3, sx = (PW - (cnt - 1) * 31) / 2; for (let c = 0; c < cnt; c++) pPegs.push({ x: sx + c * 31, y: 34 + r * 25, glow: 0 }); } }
+    function drawPlinkoFrame() {
+      pCtx.clearRect(0, 0, PW, PH); const bw = PW / 9, by = PH - 34;
+      PLINKO_MULTS.forEach((m, i) => { if (bucketFlash[i] > 0) bucketFlash[i] = Math.max(0, bucketFlash[i] - 0.035); const x = i * bw + 2, lf = bucketFlash[i] * 3; pCtx.save(); pCtx.fillStyle = PLINKO_COLORS[i]; pCtx.globalAlpha = 0.78 + bucketFlash[i] * 0.22; pCtx.beginPath(); pCtx.roundRect(x, by + lf, bw - 4, 27, 7); pCtx.fill(); pCtx.strokeStyle = bucketFlash[i] > 0.05 ? '#fef08a' : 'rgba(255,255,255,0.14)'; pCtx.lineWidth = bucketFlash[i] > 0.05 ? 2 : 1; pCtx.stroke(); pCtx.globalAlpha = 1; pCtx.fillStyle = '#fff'; pCtx.font = '800 10px sans-serif'; pCtx.textAlign = 'center'; pCtx.fillText(`x${m}`, x + (bw - 4) / 2, by + 17 + lf); pCtx.restore(); });
+      pPegs.forEach((pg) => { if (pg.glow > 0) pg.glow = Math.max(0, pg.glow - 0.05); if (pg.glow > 0.05) { pCtx.beginPath(); pCtx.arc(pg.x, pg.y, 7.5 * pg.glow, 0, Math.PI * 2); pCtx.fillStyle = `rgba(253,224,71,${pg.glow * 0.28})`; pCtx.fill(); } pCtx.beginPath(); pCtx.arc(pg.x, pg.y, 3.2 + pg.glow * 1.1, 0, Math.PI * 2); pCtx.fillStyle = pg.glow > 0.05 ? '#fef08a' : 'rgba(226,232,240,0.72)'; pCtx.fill(); });
+      for (let i = pBalls.length - 1; i >= 0; i--) {
+        const b = pBalls[i]; b.trail.push({ x: b.x, y: b.y }); if (b.trail.length > 6) b.trail.shift();
+        b.vy = Math.min(3.6, b.vy + 0.125); b.vx = (b.vx + (PW / 2 - b.x) * 0.00032) * 0.985; b.x += b.vx; b.y += b.vy;
+        if (b.x < 11) { b.x = 11; b.vx = Math.abs(b.vx) * 0.55; } if (b.x > PW - 11) { b.x = PW - 11; b.vx = -Math.abs(b.vx) * 0.55; }
+        for (let j = 0; j < pPegs.length; j++) { const pg = pPegs[j], dx = b.x - pg.x, dy = b.y - pg.y, d = Math.hypot(dx, dy); if (d < 9.8 && d > 0.01) { const nx = dx / d, ny = dy / d; b.x = pg.x + nx * 9.8; b.y = pg.y + ny * 9.8; const dt = b.vx * nx + b.vy * ny; b.vx = (b.vx - 2 * dt * nx) * 0.48 + (Math.random() < 0.5 ? -1 : 1) * (0.42 + Math.random() * 0.35); b.vy = Math.max(0.45, Math.abs((b.vy - 2 * dt * ny) * 0.45)); if (pg.glow < 0.35) playTone(500 + pg.y * 1.2, 0.04, 'sine', 0.022); pg.glow = 1; } }
+        b.trail.forEach((pt, ti) => { pCtx.beginPath(); pCtx.arc(pt.x, pt.y, 3.5 + (ti / b.trail.length) * 2.2, 0, Math.PI * 2); pCtx.fillStyle = `rgba(251,191,36,${((ti + 1) / b.trail.length) * 0.28})`; pCtx.fill(); });
+        pCtx.beginPath(); pCtx.arc(b.x, b.y, 6, 0, Math.PI * 2); const gr = pCtx.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, 6.5); gr.addColorStop(0, '#fefce8'); gr.addColorStop(0.55, '#fbbf24'); gr.addColorStop(1, '#b45309'); pCtx.fillStyle = gr; pCtx.fill();
+        if (b.y >= by - 3) { const idx = Math.max(0, Math.min(8, Math.floor(b.x / bw))), m = PLINKO_MULTS[idx], w = Math.floor(b.bet * m * getGlobalWinMult()); bucketFlash[idx] = 1; state.balance += w; if (m >= 1.5) { state.wins += 1; state.streak += 1; if (state.streak > state.bestStreak) state.bestStreak = state.streak; if (w > state.maxWin) state.maxWin = w; document.getElementById('plinkoStatus').textContent = `⚪ Попал в x${m}! +${fmt(w)} 🪙`; showToast(`⚪ x${m} +${fmt(w)} 🪙`); playWinSound(m >= 3); if (m >= 3) burstConfetti(); } else { state.streak = 0; document.getElementById('plinkoStatus').textContent = `⚪ Зона x${m} — возврат ${fmt(w)} 🪙`; playLoseSound(); } pBalls.splice(i, 1); saveState(); updateUI(); }
+      }
+      if (pBalls.length > 0 || bucketFlash.some((v) => v > 0) || pPegs.some((p) => p.glow > 0)) plinkoRaf = requestAnimationFrame(drawPlinkoFrame); else plinkoRaf = null;
+    }
+    document.getElementById('plinkoBetChips').addEventListener('click', (e) => { const b = e.target.closest('.pbet-chip'); if (!b) return; const v = b.dataset.pbet; state.bet = v === 'all' ? (state.balance > 0 ? state.balance : state.bet) : Number(v); playTone(480, 0.05, 'sine', 0.05); saveState(); updateUI(); });
+    document.getElementById('plinkoDropBtn').addEventListener('click', () => { const bet = Math.min(state.bet, state.balance); if (bet <= 0) { showToast('Нет монет!'); playLoseSound(); return; } if (pBalls.length >= 6) { showToast('Подожди, пока упадут шарики!'); return; } state.balance -= bet; state.spins += 1; addXP(8); pBalls.push({ x: PW / 2 + (Math.random() - 0.5) * 12, y: 12, vx: (Math.random() - 0.5) * 0.55, vy: 0.4, bet, trail: [] }); document.getElementById('plinkoStatus').textContent = `⚪ Шарик катится (${fmt(bet)} 🪙)...`; playTone(360, 0.06, 'triangle', 0.05); saveState(); updateUI(); if (!plinkoRaf) plinkoRaf = requestAnimationFrame(drawPlinkoFrame); });
+    document.getElementById('boostersList').addEventListener('click', (e) => { const b = e.target.closest('[data-booster]'); if (!b) return; const item = BOOSTERS.find((x) => x.id === b.dataset.booster); if (!item || state.boosters.includes(item.id)) return; if (state.balance < item.price) { playLoseSound(); showToast(`Не хватает ${fmt(item.price - state.balance)} 🪙`); return; } state.balance -= item.price; state.boosters.push(item.id); playWinSound(true); burstConfetti(); showToast(`🚀 Куплено: ${item.icon} ${item.name}!`); saveState(); updateUI(); });
+    document.getElementById('prizesGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-buy]'); if (!b) return; const p = PRIZES.find((x) => x.id === b.dataset.buy); if (!p || state.prizes.includes(p.id)) return; if (state.balance < p.price) { playLoseSound(); showToast(`Не хватает ${fmt(p.price - state.balance)} 🪙`); return; } state.balance -= p.price; state.prizes.push(p.id); playWinSound(true); burstConfetti(); showToast(`🏆 Куплено: ${p.icon} ${p.name}!`); saveState(); updateUI(); });
+    document.getElementById('questsList').addEventListener('click', (e) => { const b = e.target.closest('[data-quest]'); if (!b) return; const q = QUESTS.find((x) => x.id === b.dataset.quest); if (!q || state.claimedQuests.includes(q.id) || !q.check(state)) return; state.claimedQuests.push(q.id); state.balance += q.reward; playWinSound(false); showToast(`⚡ +${fmt(q.reward)} 🪙!`); saveState(); updateUI(); });
+    const pm = document.getElementById('paytableModal'); document.getElementById('paytableBtn').addEventListener('click', () => { pm.classList.remove('hidden'); pm.classList.add('flex'); }); document.getElementById('closePaytable').addEventListener('click', () => { pm.classList.add('hidden'); pm.classList.remove('flex'); });
+    const ADMIN_CODE = 'egor777'; let adminUnlocked = false; try { adminUnlocked = localStorage.getItem('egor_admin_ok') === '1'; } catch (e) {}
+    let tapCount = 0, tapTimer = null; const am = document.getElementById('adminModal'), pinBox = document.getElementById('adminPinBox'), ctrls = document.getElementById('adminControls'), pinIn = document.getElementById('adminPinInput'), pinErr = document.getElementById('adminPinErr');
+    function syncAdmin() { if (adminUnlocked) { pinBox.classList.add('hidden'); ctrls.classList.remove('hidden'); ctrls.classList.add('flex'); } else { pinBox.classList.remove('hidden'); ctrls.classList.add('hidden'); ctrls.classList.remove('flex'); pinIn.value = ''; pinErr.classList.add('hidden'); } }
+    function tryUnlock() { if (pinIn.value.trim() === ADMIN_CODE) { adminUnlocked = true; try { localStorage.setItem('egor_admin_ok', '1'); } catch (e) {} syncAdmin(); playWinSound(false); } else { pinErr.classList.remove('hidden'); playLoseSound(); } }
+    document.getElementById('adminUnlockBtn').addEventListener('click', tryUnlock); pinIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+    document.getElementById('balanceBtn').addEventListener('click', () => { tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 2500); if (tapCount >= 5) { tapCount = 0; syncAdmin(); am.classList.remove('hidden'); am.classList.add('flex'); playWinSound(false); } });
     document.getElementById('closeAdmin').addEventListener('click', () => { am.classList.add('hidden'); am.classList.remove('flex'); });
-    document.querySelectorAll('.admin-add').forEach((btn) => {
-      btn.addEventListener('click', () => { const add = Number(btn.dataset.add); state.balance += add; saveState(); updateUI(); playWinSound(false); setStatus(`👑 Пополнено: +${fmt(add)} 🪙`, 'text-amber-300'); });
-    });
-    initReels(); updateUI();
+    document.querySelectorAll('.admin-add').forEach((btn) => { btn.addEventListener('click', () => { const add = Number(btn.dataset.add); state.balance += add; saveState(); updateUI(); playWinSound(false); showToast(`👑 +${fmt(add)} 🪙`); }); });
+    document.getElementById('adminChestBtn').addEventListener('click', () => { am.classList.add('hidden'); am.classList.remove('flex'); openBonusChest(); });
+    document.getElementById('adminFsBtn').addEventListener('click', () => { state.freeSpins += 5; saveState(); updateUI(); playWinSound(false); showToast('🎟️ +5 Фриспинов!'); });
+    window.onload = () => { initReels(); drawWheel(0); renderMinesGrid(); initPlinkoPegs(); drawPlinkoFrame(); updateUI(); setInterval(updateCooldownButtons, 1000); };
   </script>
 </body>
 </html>
