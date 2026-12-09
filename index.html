@@ -595,5 +595,72 @@ setTimeout(()=>{
  window._ecCS.forEach((c,i)=>{if(N[i])c[2]=N[i];});
  const b=document.querySelector('#ecF button.act')||document.querySelector('#ecF button');
  if(b)b.click();
-},250);})();</script><!--/CRATE--></body>
+},250);})();</script><!--/CRATE--><!--LB1--><style>
+#lbBtn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;font-weight:900;font-size:11px;padding:4px 10px;border-radius:99px;white-space:nowrap;cursor:pointer;border:0;box-shadow:0 0 10px rgba(245,158,11,.4)}
+.lb-bg{position:fixed;inset:0;z-index:80;background:rgba(5,2,14,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
+.lb-bg.open{display:flex}
+.lb-box{width:100%;max-width:380px;max-height:82vh;display:flex;flex-direction:column;background:#160b29;border:1px solid rgba(251,191,36,.45);border-radius:20px;padding:14px;color:#fff}
+.lb-list{overflow-y:auto;display:grid;gap:7px;margin-top:10px;padding-right:2px}
+.lb-row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:8px 10px;cursor:pointer}
+.lb-row.me{border-color:rgba(250,204,21,.6);background:rgba(245,158,11,.12)}
+.lb-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
+.lb-gifts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;max-height:44vh;overflow-y:auto}
+.lb-gc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;text-align:center;font-size:11px}
+</style><script>(function(){
+window._FB='https://casino-ffa8d-default-rtdb.firebaseio.com';
+setTimeout(()=>{
+ const jb=document.getElementById('jpBar');
+ if(jb&&!document.getElementById('lbBtn')){
+  const b=document.createElement('button');b.id='lbBtn';b.textContent='🏆 Топ игроков';
+  b.onclick=()=>window._openLB&&window._openLB();jb.appendChild(b);
+ }
+ if(!document.getElementById('lbM')){
+  const m=document.createElement('div');m.id='lbM';m.className='lb-bg';
+  m.innerHTML='<div class="lb-box"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">🏆 Топ игроков Telegram</b><div style="display:flex;gap:8px"><button id="lbRef" style="background:#334155;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px">🔄</button><button id="lbX" style="color:#94a3b8;font-size:18px">✕</button></div></div><div style="font-size:11px;color:#94a3b8;margin-top:2px">Нажми на игрока, чтобы посмотреть профиль и NFT</div><div id="lbList" class="lb-list">Загрузка...</div></div>';
+  document.body.appendChild(m);
+  document.getElementById('lbX').onclick=()=>m.classList.remove('open');
+  document.getElementById('lbRef').onclick=()=>window._loadLB&&window._loadLB();
+ }
+ if(!document.getElementById('plM')){
+  const p=document.createElement('div');p.id='plM';p.className='lb-bg';p.style.zIndex='85';
+  p.innerHTML='<div class="lb-box"><div style="display:flex;justify-content:space-between;align-items:center"><b id="plName" style="font-size:16px"></b><button id="plX" style="color:#94a3b8;font-size:18px">✕</button></div><div id="plSub" style="font-size:12px;color:#94a3b8;margin-bottom:8px"></div><div id="plStat" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"></div><b style="font-size:13px">🎁 NFT-подарки игрока</b><div id="plGifts" class="lb-gifts"></div></div>';
+  document.body.appendChild(p);
+  document.getElementById('plX').onclick=()=>p.classList.remove('open');
+ }
+},220);})();</script><!--/LB1--><!--LB2--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU'),esc=t=>String(t||'').replace(/[<>&"]/g,'');
+function getMe(){
+ const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
+ let id=tg&&tg.id?'tg_'+tg.id:localStorage.getItem('egor_uid');
+ if(!id){id='u_'+Math.random().toString(36).slice(2,9);localStorage.setItem('egor_uid',id);}
+ const n=tg?(tg.first_name+(tg.last_name?' '+tg.last_name:'')):'Игрок '+id.slice(-3);
+ const u=tg&&tg.username?'@'+tg.username:'';
+ const bal=(typeof state!=='undefined'&&typeof state.balance==='number')?state.balance:(parseInt((document.getElementById('balanceDisplay')||{}).textContent?.replace(/\D/g,''))||0);
+ const safe=(window._ec&&window._ec.EX)?window._ec.EX.safe||0:0;
+ const l=(typeof state!=='undefined'&&state.level)?state.level:1;
+ const raw=(window._ec&&window._ec.EX&&window._ec.EX.inv)?window._ec.EX.inv:[];
+ const g=raw.slice(0,12).map(x=>({n:x.n||'NFT',v:x.v||0,k:window._NFTS?window._NFTS.findIndex(q=>x.n&&x.n.startsWith(q[0])):-1}));
+ return{id,n,u,b:Math.floor(bal+safe),l,g,t:Date.now()};
+}
+const syncMe=()=>{if(!window._FB)return;const me=getMe();fetch(window._FB+'/players/'+me.id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(me)}).catch(()=>{});};
+function showP(pl){
+ document.getElementById('plName').textContent=pl.n||'Игрок';
+ document.getElementById('plSub').textContent=(pl.u?pl.u+' • ':'')+'LVL '+(pl.l||1);
+ document.getElementById('plStat').innerHTML=`<div style="background:#05966933;border-radius:12px;padding:8px;text-align:center"><div style="font-size:10px;color:#94a3b8">Баланс</div><b style="color:#4ade80">$${F(pl.b)}</b></div><div style="background:#f59e0b22;border-radius:12px;padding:8px;text-align:center"><div style="font-size:10px;color:#94a3b8">NFT</div><b style="color:#fde047">${(pl.g||[]).length} шт.</b></div>`;
+ const gl=document.getElementById('plGifts'),gs=pl.g||[];
+ gl.innerHTML=gs.length?gs.map(x=>`<div class="lb-gc">${(x.k>=0&&window._NFTS&&window._NFTS[x.k])?window._NFTS[x.k][4]:'<div style="font-size:26px">🎁</div>'}<div style="font-weight:700;margin-top:2px">${esc(x.n)}</div><div style="color:#4ade80;font-weight:800">$${F(x.v)}</div></div>`).join(''):'<div style="grid-column:1/-1;color:#64748b;text-align:center;padding:10px">Пока нет NFT-подарков</div>';
+ document.getElementById('plM').classList.add('open');
+}
+async function loadLB(){
+ const list=document.getElementById('lbList');if(!list)return;list.textContent='Загрузка...';
+ try{
+  syncMe();const r=await fetch(window._FB+'/players.json');const data=await r.json()||{};const me=getMe();
+  const arr=Object.values(data).filter(x=>x&&x.n).sort((a,b)=>(b.b||0)-(a.b||0)).slice(0,30);
+  if(!arr.length){list.textContent='Ты первый в топе!';return;}
+  list.innerHTML=arr.map((pl,i)=>`<div class="lb-row${pl.id===me.id?' me':''}" data-i="${i}"><div style="font-weight:900;width:24px;text-align:center">${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</div><div class="lb-av">${esc(pl.n[0]||'?')}</div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pl.n)}${pl.id===me.id?' (Ты)':''}</div><div style="font-size:11px;color:#94a3b8">${esc(pl.u||'LVL '+(pl.l||1))} • 🎁 ${(pl.g||[]).length}</div></div><b style="color:#4ade80;font-size:13px">$${F(pl.b)}</b></div>`).join('');
+  list.querySelectorAll('.lb-row').forEach(el=>el.onclick=()=>showP(arr[+el.dataset.i]));
+ }catch(e){list.textContent='Ошибка: '+e.message;}
+}
+window._loadLB=loadLB;window._openLB=()=>{document.getElementById('lbM').classList.add('open');loadLB();};
+setTimeout(syncMe,1200);setInterval(syncMe,8000);})();</script><!--/LB2--></body>
 </html>
