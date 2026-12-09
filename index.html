@@ -550,35 +550,7 @@ window._NFTS=[
  ['Обезьяна VIP',3.0,'re',3,svg('#a21caf','#3b0764','<circle cx="15" cy="32" r="6" fill="#d97706"/><circle cx="49" cy="32" r="6" fill="#d97706"/><circle cx="32" cy="32" r="16" fill="#b45309"/><ellipse cx="32" cy="40" rx="11" ry="8" fill="#fde68a"/><rect x="19" y="24" width="12" height="7" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/><rect x="33" y="24" width="12" height="7" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>')],
  ['Золотой Дракон',5.0,'rl',1.5,svg('#ca8a04','#451a03','<path d="M16 44 Q18 18 34 14 Q48 16 48 30 Q40 24 34 30 Q44 36 42 48 Q28 46 16 44Z" fill="#fde047" stroke="#fef9c3" stroke-width="2"/><circle cx="36" cy="22" r="2.5" fill="#dc2626"/>')],
  ['Корона Егора',7.0,'rl',1,svg('#eab308','#713f12','<polygon points="12,44 16,20 26,32 32,14 38,32 48,20 52,44" fill="#fef08a" stroke="#fff" stroke-width="2"/><circle cx="32" cy="36" r="4" fill="#38bdf8"/><circle cx="21" cy="38" r="2.5" fill="#f43f5e"/><circle cx="43" cy="38" r="2.5" fill="#22c55e"/>')]
-];})();</script><!--/NFT2A--><!--NFT2B--><script>(function(){
-const pk=()=>{const N=window._NFTS;let r=Math.random()*100,a=0;for(const d of N){a+=d[3];if(r<=a)return d;}return N[0];};
-const F=n=>Math.floor(n).toLocaleString('ru-RU');
-const gB=()=>{if(typeof state!=='undefined'&&typeof state.balance==='number')return state.balance;const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');return b?parseInt(b.textContent.replace(/\D/g,''))||0:0;};
-const aB=d=>{if(typeof state!=='undefined'&&typeof state.balance==='number'){state.balance=Math.max(0,state.balance+d);if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();}else{const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');if(b)b.textContent=F(Math.max(0,gB()+d));}};
-document.addEventListener('click',e=>{
- const el=e.target.closest('.ec-c');if(!el||!window._ecCS||!window._NFTS)return;
- e.stopImmediatePropagation();
- const c=window._ecCS[+el.dataset.i];if(!c||window._ecSp)return;
- if(gB()<c[5]){alert('Мало $! Нужно $'+F(c[5]));return;}
- aB(-c[5]);window._ecSp=true;
- const m=document.getElementById('ecM'),tr=document.getElementById('ecTr'),rs=document.getElementById('ecR'),ac=document.getElementById('ecA');
- document.getElementById('ecT').textContent=c[1]+' '+c[2];rs.textContent='Открываем кейс...';ac.innerHTML='';m.classList.add('open');
- const w=pk(),wi=32,it=[],num='#'+String(Math.floor(Math.random()*900)+100);
- for(let i=0;i<42;i++)it.push(i===wi?w:pk());
- tr.style.transition='none';tr.style.transform='translateX(0)';
- tr.innerHTML=it.map(d=>`<div class="ec-i ${d[2]}"><span class="nft-tag">NFT</span>${d[4]}<div style="font-size:9px;line-height:1.1">${d[0]}</div><div style="color:#4ade80;font-size:10px">$${F(c[5]*d[1])}</div></div>`).join('');
- const v=Math.round(c[5]*w[1]),off=wi*92+46-(tr.parentElement.clientWidth||320)/2+(Math.random()*24-12);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 3.3s cubic-bezier(.12,.82,.18,1)';tr.style.transform=`translateX(-${off}px)`;}));
- setTimeout(()=>{
-  window._ecSp=false;
-  rs.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;gap:10px">${w[4]}<div style="text-align:left"><div style="color:#fde047;font-size:13px">${w[0]} ${num}</div><div style="color:#4ade80;font-size:14px">NFT • $${F(v)}</div></div></div>`;
-  if(w[1]>=1.2&&typeof burstConfetti==='function')burstConfetti();
-  ac.innerHTML=`<button id="ecS" style="background:#059669;color:#fff;font-weight:800;padding:9px;border-radius:12px">Продать $${F(v)}</button><button id="ecK" style="background:#4f46e5;color:#fff;font-weight:800;padding:9px;border-radius:12px">В инвентарь 🎒</button>`;
-  document.getElementById('ecS').onclick=()=>{aB(v);if(window._ec)window._ec.addH(c[2]+' ('+w[0]+')',v-c[5]);m.classList.remove('open');};
-  document.getElementById('ecK').onclick=()=>{if(window._ec){window._ec.EX.inv.unshift({i:w[4].replace('nft-svg','nft-mini'),n:w[0]+' '+num,v});window._ec.addH(c[2]+' (NFT)',-c[5]);}m.classList.remove('open');};
- },3400);
-},true);
-})();</script><!--/NFT2B--><!--CRATE--><style>
+];})();</script><!--/NFT2A--><!--CRATE--><style>
 .ec-h{display:none!important}
 .ec-a{width:84px!important;height:78px!important;margin:6px 0 8px!important;perspective:300px}
 .ec-b{border-radius:10px!important;border:3px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 5px rgba(0,0,0,.38),inset 0 4px 10px rgba(255,255,255,.22),0 10px 18px rgba(0,0,0,.7)!important}
@@ -705,5 +677,89 @@ window._loadLB=async function(){
   list.innerHTML=pod+rows;
   list.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>showP(arr[+el.dataset.i]));
  }catch(e){list.textContent='Ошибка: '+e.message;}
-};})();</script><!--/LBP2--></body>
+};})();</script><!--/LBP2--><!--V15A--><style>
+.cs-w{width:132px!important;height:96px!important;margin:2px auto!important}
+.cs-w svg{width:132px!important;height:96px!important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
+#ecM>div{width:96vw!important;max-width:430px!important;max-height:88vh!important;overflow-y:auto!important;background:#141922!important;border:1px solid #2b3547!important;border-radius:18px!important;padding:16px!important}
+#ecDrops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ed-c{background:#1b222e;border:1.5px solid #2a3446;border-radius:12px;padding:8px 6px;text-align:center;position:relative}
+.ed-c.rc{border-color:#475569}.ed-c.rr{border-color:#0284c7}.ed-c.re{border-color:#9333ea}.ed-c.rl{border-color:#eab308;background:#221c12}
+.ed-p{position:absolute;top:5px;right:6px;font-size:9px;font-weight:700;color:#94a3b8}
+.nft-svg{width:56px!important;height:56px!important;border-radius:11px!important}
+#ecOpenBtn{width:100%;background:#16a34a;color:#fff;font-weight:800;font-size:14px;padding:12px;border-radius:12px;border:0;cursor:pointer;margin:8px 0 4px}
+</style><script>(function(){
+const E=['<polygon points="56,51 58.5,57 65,57 60,61 62,67 56,63 50,67 52,61 47,57 53.5,57" fill="#fef08a"/>','<polygon points="56,51 64,60 56,69 48,60" fill="#e0f2fe"/>','<polygon points="48,66 50,55 53.5,60 56,52 58.5,60 62,55 64,66" fill="#fde047"/>','<polygon points="58,51 50,61 56,61 53,69 62,58 56,58" fill="#fef08a"/>','<circle cx="56" cy="60" r="6.5" fill="none" stroke="#f8fafc" stroke-width="2"/><circle cx="56" cy="60" r="2" fill="#f8fafc"/>'];
+window._pelSvg=(c1,c2,i)=>`<svg viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pf${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><polygon points="22,82 95,103 136,80 65,64" fill="#0009"/><polygon points="18,35 94,54 94,96 18,75" fill="url(#pf${i})" stroke="#0b0e14" stroke-width="1.3"/><polygon points="94,54 134,34 134,74 94,96" fill="${c2}" stroke="#0b0e14" stroke-width="1.3"/><polygon points="25,38 31,40 31,79 25,77" fill="#0005"/><polygon points="79,51 85,53 85,93 79,91" fill="#0005"/><polygon points="56,45 69,55 64,72 48,72 43,55" fill="#0d1016" stroke="#fff7" stroke-width="1.3"/>${E[i%E.length]}<polygon points="107,53 125,44 125,58 107,67" fill="#0f141c"/><polygon points="111,57 121,52 121,57 111,62" fill="#334155"/><polygon points="14,30 94,50 137,29 60,13" fill="${c1}" stroke="#fff5" stroke-width="1.1"/><polygon points="14,30 94,50 94,57 14,37" fill="${c2}"/><polygon points="94,50 137,29 137,35 94,57" fill="#0006"/><line x1="34" y1="24" x2="104" y2="41" stroke="#0005" stroke-width="2.6"/><line x1="47" y1="20" x2="115" y2="36" stroke="#0005" stroke-width="2.6"/><line x1="59" y1="16" x2="125" y2="31" stroke="#0005" stroke-width="2.6"/><rect x="23" y="34" width="8" height="14" rx="1.5" fill="${c1}" stroke="#000" transform="skewY(14)"/><rect x="77" y="34" width="8" height="14" rx="1.5" fill="${c1}" stroke="#000" transform="skewY(14)"/><path d="M90,55 C90,48 96,48 96,55" fill="none" stroke="#e2e8f0" stroke-width="2"/><rect x="88" y="55" width="10" height="10" rx="2" fill="#475569" stroke="#0f172a"/></svg>`;
+setInterval(()=>{const gr=document.getElementById('ecG'),CS=window._ecCS;if(!gr||!CS)return;gr.querySelectorAll('.ec-c').forEach(el=>{const i=+el.dataset.i,c=CS[i];if(!c||el.dataset.p15)return;el.dataset.p15='1';const w=el.querySelector('.cs-w,.ec-a');if(w)w.outerHTML=`<div class="cs-w">${window._pelSvg(c[3],c[4],i)}</div>`;});},350);
+})();</script><!--/V15A--><!--V15B--><script>(function(){
+window._nsvg=(a,b,ac,bd)=>`<svg class="nft-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="n${a.slice(1)}${b.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="80" height="80" rx="14" fill="url(#n${a.slice(1)}${b.slice(1)})"/><circle cx="40" cy="40" r="27" fill="${ac}" opacity=".16"/><rect x="2" y="2" width="76" height="76" rx="12" fill="none" stroke="${ac}" stroke-width="2" opacity=".75"/>${bd}</svg>`;
+const S=window._nsvg;
+window._NFTS=[
+ ['Кибер-Кристалл',.3,'rc',24,S('#334155','#0f172a','#38bdf8','<polygon points="40,10 62,36 40,70 18,36" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/><polygon points="40,10 62,36 40,42" fill="#bae6fd" opacity=".7"/>')],
+ ['Неон-Куб',.45,'rc',20,S('#1e293b','#090d16','#2dd4bf','<polygon points="40,14 64,28 40,42 16,28" fill="#5eead4"/><polygon points="16,28 40,42 40,66 16,52" fill="#0d9488"/><polygon points="64,28 40,42 40,66 64,52" fill="#115e59"/>')],
+ ['Стальной Жетон',.6,'rc',16,S('#3f3f46','#18181b','#e4e4e7','<circle cx="40" cy="40" r="24" fill="#52525b" stroke="#e4e4e7" stroke-width="3"/><polygon points="40,26 44,36 55,36 46,43 49,53 40,47 31,53 34,43 25,36 36,36" fill="#f4f4f5"/>')],
+ ['Пиксель-Череп',.75,'rc',12,S('#334155','#1e1b4b','#a5b4fc','<rect x="22" y="18" width="36" height="32" rx="8" fill="#e2e8f0"/><rect x="28" y="48" width="24" height="12" rx="3" fill="#cbd5e1"/><rect x="28" y="30" width="9" height="9" rx="2" fill="#0f172a"/><rect x="43" y="30" width="9" height="9" rx="2" fill="#0f172a"/>')],
+ ['Лазер-Кот',1.15,'rr',6.5,S('#1d4ed8','#172554','#60a5fa','<polygon points="18,30 26,12 36,26" fill="#60a5fa"/><polygon points="62,30 54,12 44,26" fill="#60a5fa"/><circle cx="40" cy="44" r="20" fill="#3b82f6"/><rect x="23" y="35" width="34" height="10" rx="5" fill="#f43f5e"/><line x1="27" y1="40" x2="53" y2="40" stroke="#fff" stroke-width="2.5"/>')],
+ ['Астро-Шлем',1.35,'rr',5,S('#0369a1','#082f49','#38bdf8','<circle cx="40" cy="40" r="25" fill="#e2e8f0"/><ellipse cx="40" cy="40" rx="18" ry="13" fill="#020617"/><path d="M27,35 Q40,26 53,35" stroke="#38bdf8" stroke-width="3.5" fill="none"/>')],
+ ['Кибер-Волк',1.55,'rr',4,S('#0f766e','#042f2e','#2dd4bf','<polygon points="20,20 32,32 22,52" fill="#14b8a6"/><polygon points="60,20 48,32 58,52" fill="#14b8a6"/><polygon points="40,22 58,42 40,66 22,42" fill="#0d9488" stroke="#5eead4" stroke-width="2"/><polygon points="30,38 37,42 30,44" fill="#facc15"/><polygon points="50,38 43,42 50,44" fill="#facc15"/>')],
+ ['Холо-Меч',1.8,'rr',3.5,S('#1e3a8a','#0c1433','#818cf8','<line x1="20" y1="60" x2="60" y2="20" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><line x1="20" y1="60" x2="60" y2="20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><line x1="26" y1="44" x2="36" y2="54" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>')]
+];})();</script><!--/V15B--><!--V15C--><script>(function(){
+const S=window._nsvg;if(!S||!window._NFTS)return;
+window._NFTS.push(
+ ['Неон-Самурай',2.2,'re',2.6,S('#6b21a8','#2e1065','#e879f9','<path d="M16,42 Q40,10 64,42 Z" fill="#a855f7" stroke="#f5d0fe" stroke-width="2"/><polygon points="28,22 40,12 52,22 40,28" fill="#facc15"/><rect x="26" y="42" width="28" height="20" rx="6" fill="#1e1b4b"/><line x1="30" y1="50" x2="38" y2="50" stroke="#f43f5e" stroke-width="3"/><line x1="42" y1="50" x2="50" y2="50" stroke="#f43f5e" stroke-width="3"/>')],
+ ['Обезьяна VIP',2.6,'re',1.9,S('#86198f','#3b0764','#f0abfc','<circle cx="18" cy="40" r="8" fill="#d97706"/><circle cx="62" cy="40" r="8" fill="#d97706"/><circle cx="40" cy="40" r="20" fill="#b45309"/><ellipse cx="40" cy="50" rx="14" ry="10" fill="#fde68a"/><rect x="23" y="30" width="15" height="9" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="2"/><rect x="42" y="30" width="15" height="9" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="2"/>')],
+ ['Кибер-Феникс',3.2,'re',1.4,S('#9d174d','#4c0519','#fb7185','<path d="M40,14 C56,24 64,40 54,60 C48,50 44,54 40,66 C36,54 32,50 26,60 C16,40 24,24 40,14Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="2"/><polygon points="40,26 48,40 40,52 32,40" fill="#fde047"/>')],
+ ['Чёрный Алмаз',3.8,'re',1.1,S('#3b0764','#090514','#c084fc','<polygon points="40,12 66,34 40,68 14,34" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/><polygon points="40,12 52,34 40,68 28,34" fill="#581c87"/><line x1="14" y1="34" x2="66" y2="34" stroke="#e9d5ff" stroke-width="1.5"/>')],
+ ['Золотой Дракон',4.8,'rl',.8,S('#a16207','#422006','#fde047','<path d="M18,56 Q20,20 44,14 Q64,18 62,36 Q50,28 42,36 Q56,44 52,62 Q34,60 18,56Z" fill="#facc15" stroke="#fef9c3" stroke-width="2"/><circle cx="46" cy="26" r="3" fill="#dc2626"/>')],
+ ['Корона Императора',6.0,'rl',.6,S('#ca8a04','#451a03','#fef08a','<polygon points="14,56 18,24 32,40 40,16 48,40 62,24 66,56" fill="#fde047" stroke="#fff" stroke-width="2"/><circle cx="40" cy="45" r="5" fill="#38bdf8"/><circle cx="25" cy="47" r="3" fill="#f43f5e"/><circle cx="55" cy="47" r="3" fill="#22c55e"/>')],
+ ['Плазма-Сфера',7.5,'rl',.4,S('#b45309','#2e1065','#facc15','<circle cx="40" cy="40" r="22" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/><ellipse cx="40" cy="40" rx="30" ry="10" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-25 40 40)"/><ellipse cx="40" cy="40" rx="30" ry="10" fill="none" stroke="#f43f5e" stroke-width="2.5" transform="rotate(25 40 40)"/>')],
+ ['Трон Сосиписуна',9.0,'rl',.2,S('#eab308','#1c1917','#fef08a','<rect x="22" y="18" width="36" height="44" rx="6" fill="#ca8a04" stroke="#fef9c3" stroke-width="2"/><rect x="16" y="42" width="48" height="22" rx="4" fill="#facc15" stroke="#78350f" stroke-width="2"/><polygon points="30,30 40,18 50,30 45,38 35,38" fill="#fff"/>')]
+);})();</script><!--/V15C--><!--V15D1--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU');
+const pk=()=>{const N=window._NFTS;let r=Math.random()*100,a=0;for(const d of N){a+=d[3];if(r<=a)return d;}return N[0];};
+const gB=()=>{if(typeof state!=='undefined'&&typeof state.balance==='number')return state.balance;const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');return b?parseInt(b.textContent.replace(/\D/g,''))||0:0;};
+const aB=d=>{if(typeof state!=='undefined'&&typeof state.balance==='number'){state.balance=Math.max(0,state.balance+d);if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();}else{const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');if(b)b.textContent=F(Math.max(0,gB()+d));}};
+window._spin15=function(c){
+ if(gB()<c[5]){alert('Мало $! Нужно $'+F(c[5]));return;}
+ if(window._ecSp)return;aB(-c[5]);window._ecSp=true;
+ const wEl=document.querySelector('#ecM .ec-w'),tr=document.getElementById('ecTr'),rs=document.getElementById('ecR'),ac=document.getElementById('ecA'),ob=document.getElementById('ecOpenBtn');
+ if(wEl)wEl.style.display='block';if(ob)ob.style.display='none';
+ rs.textContent='Открываем ящик...';ac.innerHTML='';
+ const w=pk(),wi=32,it=[],num='#'+String(Math.floor(Math.random()*900)+100);
+ for(let i=0;i<42;i++)it.push(i===wi?w:pk());
+ tr.style.transition='none';tr.style.transform='translateX(0)';
+ tr.innerHTML=it.map(d=>`<div class="ec-i ${d[2]}"><span class="nft-tag">NFT</span>${d[4]}<div style="font-size:9px">${d[0]}</div><div style="color:#4ade80;font-size:10px">$${F(c[5]*d[1])}</div></div>`).join('');
+ const v=Math.round(c[5]*w[1]),off=wi*92+46-(tr.parentElement.clientWidth||320)/2+(Math.random()*24-12);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 3.3s cubic-bezier(.12,.82,.18,1)';tr.style.transform=`translateX(-${off}px)`;}));
+ setTimeout(()=>{
+  window._ecSp=false;
+  rs.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0">${w[4]}<div style="text-align:left"><div style="color:#fde047;font-size:14px;font-weight:800">${w[0]} ${num}</div><div style="color:#4ade80;font-size:14px;font-weight:900">NFT · $${F(v)}</div></div></div>`;
+  if(w[1]>=1.2&&typeof burstConfetti==='function')burstConfetti();
+  ac.innerHTML=`<button id="ecS" style="background:#16a34a;color:#fff;font-weight:800;padding:10px;border-radius:10px">Продать $${F(v)}</button><button id="ecK" style="background:#2563eb;color:#fff;font-weight:800;padding:10px;border-radius:10px">В инвентарь</button>`;
+  document.getElementById('ecS').onclick=()=>{aB(v);if(window._ec)window._ec.addH(c[2]+' ('+w[0]+')',v-c[5]);if(ob)ob.style.display='block';ac.innerHTML='';};
+  document.getElementById('ecK').onclick=()=>{if(window._ec){window._ec.EX.inv.unshift({i:w[4].replace('nft-svg','nft-mini'),n:w[0]+' '+num,v});window._ec.addH(c[2]+' (NFT)',-c[5]);}if(ob)ob.style.display='block';ac.innerHTML='';};
+ },3400);
+};})();</script><!--/V15D1--><!--V15D2--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU');
+document.addEventListener('click',e=>{
+ const el=e.target.closest('.ec-c');if(!el||!window._ecCS||!window._NFTS)return;
+ e.stopImmediatePropagation();if(window._ecSp)return;
+ const i=+el.dataset.i,c=window._ecCS[i];if(!c)return;
+ const m=document.getElementById('ecM'),wEl=m.querySelector('.ec-w'),rs=document.getElementById('ecR'),ac=document.getElementById('ecA');
+ document.getElementById('ecT').textContent=c[2]+' · $'+F(c[5]);
+ if(wEl)wEl.style.display='none';
+ rs.innerHTML=window._pelSvg?`<div style="width:136px;margin:4px auto">${window._pelSvg(c[3],c[4],i+50)}</div>`:'';
+ ac.innerHTML='';
+ let ob=document.getElementById('ecOpenBtn');
+ if(!ob){ob=document.createElement('button');ob.id='ecOpenBtn';ac.insertAdjacentElement('afterend',ob);}
+ ob.style.display='block';ob.textContent='Открыть кейс за $'+F(c[5]);ob.onclick=()=>window._spin15&&window._spin15(c);
+ let dr=document.getElementById('ecDrops');
+ if(!dr){
+  const h=document.createElement('div');h.style.cssText='font-size:12px;font-weight:700;color:#94a3b8;margin-top:12px';
+  h.textContent='Что может выпасть (16 NFT):';dr=document.createElement('div');dr.id='ecDrops';
+  ob.insertAdjacentElement('afterend',h);h.insertAdjacentElement('afterend',dr);
+ }
+ dr.innerHTML=[...window._NFTS].reverse().map(d=>`<div class="ed-c ${d[2]}"><span class="ed-p">${d[3]}%</span>${d[4]}<div style="font-size:11px;font-weight:700;margin-top:3px">${d[0]}</div><div style="color:#4ade80;font-size:11px;font-weight:800">$${F(c[5]*d[1])}</div></div>`).join('');
+ m.classList.add('open');
+},true);})();</script><!--/V15D2--></body>
 </html>
