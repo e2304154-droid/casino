@@ -662,5 +662,48 @@ async function loadLB(){
  }catch(e){list.textContent='Ошибка: '+e.message;}
 }
 window._loadLB=loadLB;window._openLB=()=>{document.getElementById('lbM').classList.add('open');loadLB();};
-setTimeout(syncMe,1200);setInterval(syncMe,8000);})();</script><!--/LB2--></body>
+setTimeout(syncMe,1200);setInterval(syncMe,8000);})();</script><!--/LB2--><!--LBP1--><style>
+#lbM .lb-box,#plM .lb-box{width:96vw!important;max-width:440px!important;height:86vh!important;max-height:86vh!important;background:linear-gradient(180deg,#1d0d38,#0c0618)!important;border:1.5px solid rgba(250,204,21,.5)!important;box-shadow:0 0 36px rgba(168,85,247,.35)!important;padding:16px!important}
+.lb-pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:10px 0 12px}
+.lb-p{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer}
+.lb-p.p1{background:linear-gradient(180deg,rgba(250,204,21,.22),rgba(245,158,11,.06));border-color:#facc15;box-shadow:0 0 18px rgba(250,204,21,.28);padding:14px 6px}
+.lb-p.p2{border-color:#cbd5e1;background:linear-gradient(180deg,rgba(203,213,225,.14),transparent)}
+.lb-p.p3{border-color:#f97316;background:linear-gradient(180deg,rgba(249,115,22,.14),transparent)}
+.lb-pav{width:44px;height:44px;margin:0 auto 5px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;border:2px solid rgba(255,255,255,.35)}
+.lb-p.p1 .lb-pav{width:52px;height:52px;font-size:21px;border-color:#facc15}
+.lb-row{padding:11px 12px!important;border-radius:15px!important;gap:11px!important;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important}
+.lb-av{width:42px!important;height:42px!important;font-size:16px!important}
+.lb-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(168,85,247,.25);color:#e9d5ff;font-weight:700;margin-right:4px}
+.lb-st{border-radius:12px;padding:8px 4px;text-align:center;font-size:13px}
+.lb-gifts{max-height:50vh!important;gap:9px!important}
+.lb-gc{padding:10px!important;border-radius:14px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.35))!important}
+</style><!--/LBP1--><!--LBP2--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU'),esc=t=>String(t||'').replace(/[<>&"]/g,'');
+const cs=['#7c3aed,#ec4899','#0ea5e9,#6366f1','#10b981,#059669','#f59e0b,#ef4444','#a855f7,#3b82f6'];
+const av=s=>cs[Math.abs((s||'a').charCodeAt(0))%cs.length];
+function showP(pl){
+ const gs=pl.g||[],gv=gs.reduce((a,x)=>a+(x.v||0),0);
+ document.getElementById('plName').textContent=pl.n||'Игрок';
+ document.getElementById('plSub').textContent=(pl.u?pl.u+' • ':'')+'LVL '+(pl.l||1);
+ const st=document.getElementById('plStat');st.style.gridTemplateColumns='repeat(3,1fr)';
+ st.innerHTML=`<div class="lb-st" style="background:#05966933"><div style="font-size:10px;color:#94a3b8">Баланс</div><b style="color:#4ade80">$${F(pl.b)}</b></div><div class="lb-st" style="background:#f59e0b22"><div style="font-size:10px;color:#94a3b8">NFT</div><b style="color:#fde047">${gs.length} шт.</b></div><div class="lb-st" style="background:#7c3aed33"><div style="font-size:10px;color:#94a3b8">Цена NFT</div><b style="color:#e9d5ff">$${F(gv)}</b></div>`;
+ document.getElementById('plGifts').innerHTML=gs.length?gs.map(x=>`<div class="lb-gc">${(x.k>=0&&window._NFTS&&window._NFTS[x.k])?window._NFTS[x.k][4]:'<div style="font-size:28px">🎁</div>'}<div style="font-weight:800;margin-top:3px">${esc(x.n)}</div><div style="color:#4ade80;font-weight:900">$${F(x.v)}</div></div>`).join(''):'<div style="grid-column:1/-1;color:#64748b;text-align:center;padding:16px">Пока нет NFT-подарков</div>';
+ document.getElementById('plM').classList.add('open');
+}
+window._loadLB=async function(){
+ const list=document.getElementById('lbList');if(!list||!window._FB)return;
+ list.innerHTML='<div style="text-align:center;padding:24px;color:#94a3b8">Загружаем...</div>';
+ try{
+  const r=await fetch(window._FB+'/players.json');const data=await r.json()||{};
+  const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
+  const myId=tg&&tg.id?'tg_'+tg.id:localStorage.getItem('egor_uid');
+  const arr=Object.values(data).filter(x=>x&&x.n).sort((a,b)=>(b.b||0)-(a.b||0)).slice(0,50);
+  if(!arr.length){list.innerHTML='<div style="text-align:center;padding:24px;color:#94a3b8">Ты первый!</div>';return;}
+  const ord=[arr[1]?[arr[1],1,'🥈','p2']:0,arr[0]?[arr[0],0,'👑','p1']:0,arr[2]?[arr[2],2,'🥉','p3']:0].filter(Boolean);
+  const pod='<div class="lb-pod">'+ord.map(([pl,i,m,cl])=>`<div class="lb-p ${cl}" data-i="${i}"><div>${m}</div><div class="lb-pav" style="background:linear-gradient(135deg,${av(pl.n)})">${esc(pl.n[0]||'?')}</div><div style="font-weight:800;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pl.n)}</div><div style="color:#4ade80;font-weight:900;font-size:12px">$${F(pl.b)}</div><div style="font-size:10px;color:#cbd5e1">🎁 ${(pl.g||[]).length}</div></div>`).join('')+'</div>';
+  const rows=arr.map((pl,i)=>`<div class="lb-row${pl.id===myId?' me':''}" data-i="${i}"><div style="font-weight:900;width:26px;text-align:center">${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</div><div class="lb-av" style="background:linear-gradient(135deg,${av(pl.n)})">${esc(pl.n[0]||'?')}</div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pl.n)}${pl.id===myId?' ⭐':''}</div><span class="lb-tag">LVL ${pl.l||1}</span><span style="font-size:11px;color:#94a3b8">🎁 ${(pl.g||[]).length} NFT</span></div><div style="text-align:right"><b style="color:#4ade80;font-size:14px">$${F(pl.b)}</b><div style="font-size:10px;color:#94a3b8">профиль ›</div></div></div>`).join('');
+  list.innerHTML=pod+rows;
+  list.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>showP(arr[+el.dataset.i]));
+ }catch(e){list.textContent='Ошибка: '+e.message;}
+};})();</script><!--/LBP2--></body>
 </html>
