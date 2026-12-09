@@ -829,5 +829,109 @@ window._spin15=function(c){
    document.getElementById('ecK').onclick=()=>{if(window._ec){window._ec.EX.inv.unshift({i:w[4].replace('nft-svg','nft-mini'),n:w[0]+' '+num,v});window._ec.addH(c[2]+' (NFT)',-c[5]);}if(ob)ob.style.display='block';ac.innerHTML='';};
   },4200);
  },650);
-};})();</script><!--/V16C--></body>
+};})();</script><!--/V16C--><!--V18A--><style>
+.act-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.act-b{background:#161b24;border:1px solid #2b3547;border-radius:12px;padding:10px;text-align:left;cursor:pointer;color:#f1f5f9;display:flex;flex-direction:column;gap:2px}
+.act-b.btl{border-color:#ef444466;background:linear-gradient(135deg,#23131b,#161b24)}
+.act-b.day{border-color:#22c55e66;background:linear-gradient(135deg,#11241c,#161b24)}
+#btlM{position:fixed;inset:0;z-index:88;background:rgba(5,7,12,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
+#btlM.open{display:flex}
+.btl-box{width:96vw;max-width:420px;background:#141922;border:1px solid #2b3547;border-radius:18px;padding:16px;color:#f1f5f9}
+.btl-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btl-s{background:#1b222e;border:1.5px solid #2d3748;border-radius:14px;padding:12px 8px;text-align:center;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.btl-s.win{border-color:#22c55e;background:#12241c}.btl-s.lose{border-color:#ef444455;opacity:.65}
+.stk-r{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.stk-b{background:#1b222e;border:1px solid #2d3748;color:#94a3b8;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.stk-b.act{background:#ef4444;color:#fff;border-color:#ef4444}
+</style><script>(function(){
+setTimeout(()=>{
+ const tc=document.getElementById('tabCases');
+ if(!tc||document.getElementById('actRow'))return;
+ const r=document.createElement('div');r.id='actRow';r.className='act-row';
+ r.innerHTML='<button id="openBtl" class="act-b btl"><b style="font-size:13px;color:#fca5a5">Баттл 1x1</b><span style="font-size:10px;color:#94a3b8">Забери оба NFT</span></button><button id="openDay" class="act-b day"><b style="font-size:13px;color:#86efac">Бесплатный кейс</b><span id="dayTm" style="font-size:10px;color:#4ade80">Доступно!</span></button>';
+ tc.insertAdjacentElement('afterbegin',r);
+ document.getElementById('openBtl').onclick=()=>window._openBtl&&window._openBtl();
+ document.getElementById('openDay').onclick=()=>{
+  if(window._ecSp)return;
+  const left=86400000-(Date.now()-(+(localStorage.getItem('egor_day')||0)));
+  if(left>0){alert('Через '+Math.ceil(left/3600000)+' ч.');return;}
+  localStorage.setItem('egor_day',String(Date.now()));
+  const m=document.getElementById('ecM'),t=document.getElementById('ecT');
+  if(m&&window._spin15){if(t)t.textContent='Ежедневный Ящик';m.classList.add('open');if(typeof state!=='undefined')state.balance+=1000;window._spin15(['b','','Ежедневный Ящик','#22c55e','#14532d',1000]);}
+ };
+ setInterval(()=>{
+  const el=document.getElementById('dayTm');if(!el)return;
+  const left=86400000-(Date.now()-(+(localStorage.getItem('egor_day')||0)));
+  el.textContent=left<=0?'Доступно!':'Через '+Math.floor(left/3600000)+'ч '+Math.floor((left%3600000)/60000)+'м';
+ },1500);
+},400);})();</script><!--/V18A--><!--V18B--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU'),PR={SOSIPISUN:1500,FREE2026:2500,EGORVIP:5000},ST=[500,2500,10000,50000,250000];
+window._btlStk=500;window._btlBusy=false;
+setTimeout(()=>{
+ const pf=document.getElementById('tabProfile');
+ if(!pf||document.getElementById('prBox'))return;
+ const d=document.createElement('div');d.id='prBox';d.className='up-card';d.style.marginTop='10px';
+ d.innerHTML='<b style="font-size:13px">Промокоды</b><div style="display:flex;gap:7px;margin-top:8px"><input id="prIn" placeholder="Введи код..." style="flex:1;background:#0d1016;border:1px solid #2b3547;border-radius:9px;padding:8px;color:#fff;font-size:12px;text-transform:uppercase"><button id="prGo" style="background:#16a34a;color:#fff;font-weight:800;font-size:12px;padding:0 14px;border-radius:9px">ОК</button></div><div id="prMsg" style="font-size:11px;color:#8b95a7;margin-top:5px">Коды: SOSIPISUN, FREE2026</div>';
+ pf.appendChild(d);
+ document.getElementById('prGo').onclick=()=>{
+  const k=(document.getElementById('prIn').value||'').trim().toUpperCase(),msg=document.getElementById('prMsg'),u=JSON.parse(localStorage.getItem('egor_pr')||'[]');
+  if(!PR[k]){msg.innerHTML='<span style="color:#f87171">Неверный код</span>';return;}
+  if(u.includes(k)){msg.innerHTML='<span style="color:#facc15">Уже активирован</span>';return;}
+  u.push(k);localStorage.setItem('egor_pr',JSON.stringify(u));
+  if(typeof state!=='undefined'){state.balance+=PR[k];if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();}
+  msg.innerHTML='<span style="color:#4ade80">+$'+F(PR[k])+' зачислено!</span>';
+ };
+},420);
+window._mountBtl=function(){
+ if(document.getElementById('btlM'))return;
+ const m=document.createElement('div');m.id='btlM';
+ m.innerHTML='<div class="btl-box"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Баттл кейсов 1x1</b><button id="btlX" style="color:#94a3b8;font-size:18px">✕</button></div><div style="font-size:11px;color:#8b95a7;margin:4px 0 8px">Кто выбьет NFT дороже — забирает оба приза!</div><div id="stkR" class="stk-r"></div><div class="btl-vs"><div id="btlU" class="btl-s"><b>Ты</b><span style="font-size:11px;color:#64748b">Ждём</span></div><div id="btlB" class="btl-s"><b>Соперник</b><span style="font-size:11px;color:#64748b">Ждём</span></div></div><div id="btlRes" style="text-align:center;font-size:13px;font-weight:800;min-height:22px;margin-bottom:8px"></div><button id="btlGo" style="width:100%;background:#ef4444;color:#fff;font-weight:900;font-size:14px;padding:12px;border-radius:12px">Начать баттл за $500</button></div>';
+ document.body.appendChild(m);
+ document.getElementById('btlX').onclick=()=>{if(!window._btlBusy)m.classList.remove('open');};
+ const rStk=()=>{const sr=document.getElementById('stkR');sr.innerHTML=ST.map(v=>'<button class="stk-b'+(v===window._btlStk?' act':'')+'" data-v="'+v+'">$'+F(v)+'</button>').join('');sr.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(window._btlBusy)return;window._btlStk=+b.dataset.v;rStk();document.getElementById('btlGo').textContent='Начать баттл за $'+F(window._btlStk);});};
+ rStk();
+};})();</script><!--/V18B--><!--V18C--><script>(function(){
+const F=n=>Math.floor(n||0).toLocaleString('ru-RU');
+const BOTS=['Sanya_VIP','Kirill_777','Danya_Pro','Max_Boss','Vlad_Top','Artyom_X','Dimas_King'];
+const pk=()=>{const N=window._NFTS||[];if(!N.length)return['NFT',1,'rc',10,''];const tot=N.reduce((a,x)=>a+x[3],0);let r=Math.random()*tot,a=0;for(let i=0;i<N.length;i++){a+=N[i][3];if(r<=a)return{d:N[i],i};}return{d:N[0],i:0};};
+const gB=()=>typeof state!=='undefined'&&typeof state.balance==='number'?state.balance:0;
+const aB=d=>{if(typeof state!=='undefined'){state.balance=Math.max(0,state.balance+d);if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();}};
+window._openBtl=function(){
+ if(window._mountBtl)window._mountBtl();
+ const m=document.getElementById('btlM'),go=document.getElementById('btlGo');
+ if(!m||!go)return;
+ m.classList.add('open');
+ go.onclick=()=>{
+  const stk=window._btlStk||500;
+  if(window._btlBusy)return;
+  if(gB()<stk){alert('Мало $! Нужно $'+F(stk));return;}
+  window._btlBusy=true;aB(-stk);
+  const bn=BOTS[Math.floor(Math.random()*BOTS.length)],bu=document.getElementById('btlU'),bb=document.getElementById('btlB'),rs=document.getElementById('btlRes');
+  bu.className='btl-s';bb.className='btl-s';rs.textContent='Открываем кейсы...';
+  let t=0;const iv=setInterval(()=>{
+   t++;const r1=pk().d,r2=pk().d;
+   bu.innerHTML='<b style="font-size:11px;color:#94a3b8">Ты</b>'+r1[4]+'<div style="font-size:11px">'+r1[0]+'</div>';
+   bb.innerHTML='<b style="font-size:11px;color:#94a3b8">'+bn+'</b>'+r2[4]+'<div style="font-size:11px">'+r2[0]+'</div>';
+   if(t>=14){
+    clearInterval(iv);window._btlBusy=false;
+    const p1=pk(),p2=pk(),w1=p1.d,w2=p2.d,v1=Math.round(stk*w1[1]),v2=Math.round(stk*w2[1]),tot=v1+v2;
+    bu.innerHTML='<b style="font-size:11px;color:#94a3b8">Ты</b>'+w1[4]+'<div style="font-size:11px;font-weight:700">'+w1[0]+'</div><b style="color:#4ade80">$'+F(v1)+'</b>';
+    bb.innerHTML='<b style="font-size:11px;color:#94a3b8">'+bn+'</b>'+w2[4]+'<div style="font-size:11px;font-weight:700">'+w2[0]+'</div><b style="color:#4ade80">$'+F(v2)+'</b>';
+    if(v1>v2){
+     bu.classList.add('win');bb.classList.add('lose');aB(tot);
+     rs.innerHTML='<span style="color:#4ade80">ПОБЕДА! Забрал банк +$'+F(tot)+'</span>';
+     if(typeof burstConfetti==='function')burstConfetti();
+     if(window._ec)window._ec.addH('Баттл vs '+bn,tot-stk);
+     if(window._pushDrop)window._pushDrop(w1[0]+' (Баттл)',p1.i,w1[2],tot);
+    }else if(v1===v2){
+     aB(stk);rs.innerHTML='<span style="color:#facc15">НИЧЬЯ! Ставка возвращена</span>';
+    }else{
+     bb.classList.add('win');bu.classList.add('lose');
+     rs.innerHTML='<span style="color:#f87171">'+bn+' забрал банк $'+F(tot)+'</span>';
+     if(window._ec)window._ec.addH('Баттл vs '+bn,-stk);
+    }
+   }
+  },120);
+ };
+};})();</script><!--/V18C--></body>
 </html>
