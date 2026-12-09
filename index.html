@@ -417,7 +417,7 @@ nav.fixed,nav[class*="bottom-0"]{display:none!important}
 .tn{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border-radius:10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.65);border:1px solid transparent}
 .tn.act{background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(168,85,247,.25));color:#fde68a;border-color:rgba(251,191,36,.4)}
 #balanceBtn{background:linear-gradient(135deg,#065f46,#047857)!important;border-color:#34d399!important;color:#ecfdf5!important}
-#jpBar{max-width:440px;margin:6px auto 0;padding:6px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(245,158,11,.15),rgba(16,185,129,.15));border:1px solid rgba(251,191,36,.3);display:flex;justify-content:space-between;font-size:12px;font-weight:800}
+#jpBar{max-width:440px;margin:6px auto 0;padding:6px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(245,158,11,.15),rgba(16,185,129,.15));border:1px solid rgba(251,191,36,.3);width:100%;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:800}
 .ec-c{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
 .ec-c:active{transform:scale(.97)}
 .ec-a{position:relative;width:74px;height:54px;margin:8px 0 6px}
@@ -452,13 +452,13 @@ setTimeout(()=>{
   jb.innerHTML='<span style="color:#fde68a">🏆 Джекпот-фонд</span><span id="jpV" style="color:#4ade80">$'+F(jp)+'</span>';
   nav.insertAdjacentElement('afterend',jb);
   setInterval(()=>{jp+=Math.floor(Math.random()*19)+4;const e=document.getElementById('jpV');if(e)e.textContent='$'+F(jp);},2600);
-  const main=document.querySelector('main')||document.getElementById('tabSlots').parentElement;
-  const tc=document.createElement('section');tc.id='tabCases';tc.className='hidden space-y-3';
+  const main=document.getElementById('tabSlots').parentElement;
+  const tc=document.createElement('section');tc.id='tabCases';tc.className='tab-panel hidden flex-col gap-3';
   tc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">🎁 Кейсы с подарками (20)</b><span style="font-size:11px;color:#94a3b8">Шанс до x6.5</span></div><div id="ecF" style="display:flex;gap:6px;overflow-x:auto"></div><div id="ecG" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>';
   main.appendChild(tc);
   nav.querySelectorAll('.tn').forEach(b=>b.onclick=()=>{
     const id=b.dataset.t;nav.querySelectorAll('.tn').forEach(x=>x.classList.toggle('act',x===b));
-    ['tabSlots','tabGames','tabCases','tabPrizes','tabProfile'].forEach(k=>{const el=document.getElementById(k);if(el)el.classList.toggle('hidden',k!==id);});
+    ['tabSlots','tabGames','tabCases','tabPrizes','tabProfile'].forEach(k=>{const el=document.getElementById(k);if(el){el.classList.toggle('hidden',k!==id);el.classList.toggle('flex',k===id);}});
     const o=document.querySelector('nav [data-tab="'+id+'"]');if(o)o.click();if(id==='tabProfile'&&window._ecRP)window._ecRP();
   });
 },60);})();</script><script>(function(){setTimeout(()=>{
