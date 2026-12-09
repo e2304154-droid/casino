@@ -439,7 +439,7 @@ nav.fixed,nav[class*="bottom-0"]{display:none!important}
 </style><script>(function(){
 const F=n=>Math.floor(n).toLocaleString('ru-RU'),gS=()=>typeof state!=='undefined'?state:{balance:0};
 const EX=JSON.parse(localStorage.getItem('egor_v5_ex')||'{"safe":0,"inv":[],"h":[]}');
-const sS=()=>{if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();try{localStorage.setItem('egor_v5_ex',JSON.stringify(EX));}catch(e){}};
+const sS=()=>{if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();const _bd=document.getElementById('balanceDisplay');if(_bd)_bd.textContent=F(gS().balance);try{localStorage.setItem('egor_v5_ex',JSON.stringify(EX));}catch(e){}};
 const addH=(g,d)=>{EX.h.unshift({g,d});if(EX.h.length>6)EX.h.pop();if(window._ecRP)window._ecRP();sS();};
 window._ec={EX,addH,sS,gS,F};
 let jp=148250+Math.floor(Math.random()*9000);
