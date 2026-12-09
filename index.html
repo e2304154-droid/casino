@@ -492,5 +492,35 @@ function rC(){
  gr.innerHTML=CS.filter(c=>cf==='all'||c[0]===cf).map(c=>`<div class="ec-c" data-i="${CS.indexOf(c)}"><div class="ec-a"><div class="ec-h"></div><div class="ec-b" style="background:linear-gradient(145deg,${c[3]},${c[4]})"><div class="ec-l"></div><div class="ec-k l"></div><div class="ec-k r"></div><div class="ec-e">${c[1]}</div></div></div><div style="font-weight:800;font-size:12px;margin-bottom:4px">${c[2]}</div><div style="background:#059669;color:#fff;font-weight:900;font-size:11px;padding:4px 10px;border-radius:99px">$${E.F(c[5])}</div></div>`).join('');
  gr.querySelectorAll('.ec-c').forEach(el=>el.onclick=()=>window._ecOp&&window._ecOp(CS[+el.dataset.i]));
 }
-setTimeout(rC,150);})();</script><!--B5--><!--/EUP--></body>
+setTimeout(rC,150);})();</script><!--B5--><!--/EUP--><!--ECFIX--><script>(function(){
+const DR=[['🧦','Сувенир',.35,'rc',42],['🎁','Подарок',.7,'rc',30],['💎','Редкость',1.35,'rr',17],['🏆','Эпик',2.5,'re',8],['👑','ЛЕГЕНДА',6.5,'rl',3]];
+const pk=()=>{let r=Math.random()*100,a=0;for(const d of DR){a+=d[4];if(r<=a)return d;}return DR[0];};
+const F=n=>Math.floor(n).toLocaleString('ru-RU');
+const gB=()=>{if(typeof state!=='undefined'&&typeof state.balance==='number')return state.balance;const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');return b?parseInt(b.textContent.replace(/\D/g,''))||0:0;};
+const aB=d=>{if(typeof state!=='undefined'&&typeof state.balance==='number'){state.balance=Math.max(0,state.balance+d);if(typeof saveState==='function')saveState();if(typeof updateUI==='function')updateUI();}else{const b=document.getElementById('balanceDisplay')||document.getElementById('balanceBtn');if(b)b.textContent=F(Math.max(0,gB()+d));}};
+window._ecOp=()=>{};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('.ec-c');if(!el||!window._ecCS)return;
+ const c=window._ecCS[+el.dataset.i];if(!c||window._ecSp)return;
+ try{
+  if(gB()<c[5]){alert('Мало $! Нужно $'+F(c[5]));return;}
+  aB(-c[5]);window._ecSp=true;
+  let m=document.getElementById('ecM');
+  if(!m){m=document.createElement('div');m.id='ecM';m.innerHTML='<div style="width:100%;max-width:360px;background:#160b29;border:1px solid #fbbf2466;border-radius:20px;padding:14px"><div style="display:flex;justify-content:space-between"><b id="ecT"></b><button id="ecX" style="color:#94a3b8;font-size:18px">✕</button></div><div class="ec-w"><div class="ec-p"></div><div id="ecTr" class="ec-t"></div></div><div id="ecR" style="text-align:center;min-height:38px;font-weight:700"></div><div id="ecA" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div></div>';document.body.appendChild(m);document.getElementById('ecX').onclick=()=>{if(!window._ecSp)m.classList.remove('open');};}
+  const tr=document.getElementById('ecTr'),rs=document.getElementById('ecR'),ac=document.getElementById('ecA');
+  document.getElementById('ecT').textContent=c[1]+' '+c[2];rs.textContent='Крутим...';ac.innerHTML='';m.classList.add('open');
+  const w=pk(),wi=32,it=[];for(let i=0;i<42;i++)it.push(i===wi?w:pk());
+  tr.style.transition='none';tr.style.transform='translateX(0)';
+  tr.innerHTML=it.map(d=>`<div class="ec-i ${d[3]}"><div style="font-size:24px">${d[0]}</div><div>${d[1]}</div><div style="color:#4ade80">$${F(c[5]*d[2])}</div></div>`).join('');
+  const v=Math.round(c[5]*w[2]),off=wi*80+40-(tr.parentElement.clientWidth||320)/2+(Math.random()*24-12);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition='transform 3.3s cubic-bezier(.12,.82,.18,1)';tr.style.transform=`translateX(-${off}px)`;}));
+  setTimeout(()=>{
+   window._ecSp=false;rs.innerHTML=`Выпало: <b style="color:#fde047">${w[0]} ${w[1]}</b> — <b style="color:#4ade80">$${F(v)}</b>`;
+   if(w[2]>=1.3&&typeof burstConfetti==='function')burstConfetti();
+   ac.innerHTML=`<button id="ecS" style="background:#059669;color:#fff;font-weight:800;padding:9px;border-radius:12px">Продать $${F(v)}</button><button id="ecK" style="background:#4f46e5;color:#fff;font-weight:800;padding:9px;border-radius:12px">В инвентарь 🎒</button>`;
+   document.getElementById('ecS').onclick=()=>{aB(v);if(window._ec)window._ec.addH(c[2],v-c[5]);m.classList.remove('open');};
+   document.getElementById('ecK').onclick=()=>{if(window._ec){window._ec.EX.inv.unshift({i:w[0],n:c[2]+': '+w[1],v});window._ec.addH(c[2],-c[5]);}m.classList.remove('open');};
+  },3400);
+ }catch(er){window._ecSp=false;alert('ERR: '+er.message);}
+});})();</script><!--/ECFIX--></body>
 </html>
